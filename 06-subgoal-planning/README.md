@@ -57,30 +57,11 @@ uv run test_subgoal_planning.py
 
 ![Subgoal planning with milestone verification](images/subgoal-planning-flow.svg)
 
-
 ### The MiRA Pattern (3 agents)
 
 1. **Decomposer**: Breaks task into ordered milestones
 2. **Executor**: Completes one subgoal at a time using tools
 3. **Verifier**: LLM-as-Judge checks if each subgoal was achieved
-
-```
-Task → Decomposer → [subgoal1, subgoal2, ...]
-                          │
-                    ┌─────▼──────┐
-                    │  Executor   │ ← focused on ONE subgoal
-                    └─────┬──────┘
-                          │
-                    ┌─────▼──────┐
-                    │  Verifier   │ ← completed? yes/no
-                    └─────┬──────┘
-                          │
-                    completed? ──no──→ retry
-                          │
-                         yes
-                          │
-                    next subgoal...
-```
 
 ---
 

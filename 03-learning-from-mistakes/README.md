@@ -50,41 +50,6 @@ PHASE 3: With Memory
 
 ![Mistake notebook: baseline failures to clustered guidance to improved agent](images/mistake-notebook-architecture.svg)
 
-
-```
-                    PHASE 1: Baseline
-                    ┌─────────────┐
-  Question ───────> │  SQL Agent   │ ──> Execute ──> Evaluate
-                    │ (no memory)  │         │
-                    └─────────────┘         │
-                                     failures collected
-                                            │
-                    PHASE 2: Learning        ▼
-                    ┌─────────────┐   ┌──────────────┐
-                    │ Tuner Agent │──>│ Cluster by   │
-                    │ (analyzer)  │   │ subject      │
-                    └─────────────┘   └──────┬───────┘
-                                             │
-                                    ┌────────▼────────┐
-                                    │ Extract 5-part  │
-                                    │ guidance per    │
-                                    │ cluster         │
-                                    └────────┬────────┘
-                                             │
-                                    ┌────────▼────────┐
-                                    │ JSONL + embed   │
-                                    │ (Mistake        │
-                                    │  Notebook)      │
-                                    └────────┬────────┘
-                                             │
-                    PHASE 3: With Memory     │
-                    ┌─────────────┐   ┌──────▼───────┐
-  Question ───────> │  SQL Agent   │<──│ Retrieve     │
-                    │ + lessons    │   │ top-k via    │
-                    │  in context  │   │ cosine sim   │
-                    └─────────────┘   └──────────────┘
-```
-
 ### Five-Component Guidance Structure
 
 Each mistake notebook entry contains:

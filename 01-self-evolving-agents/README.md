@@ -49,46 +49,6 @@ ITERATION 2/6
 
 ![SAGE loop: 4 co-evolving agents with quality gates](images/sage-architecture.svg)
 
-
-```
-     ┌─────────────┐
-     │ Seed Dataset │ ─── 5 problems
-     └──────┬──────┘
-            │
-            ▼
-  ┌─────────────────┐     ┌────────────┐
-  │   CHALLENGER     │────>│   CRITIC   │ score >= 0.6?
-  │ generates new    │     │ evaluates  │──── no ──> skip
-  │ problem from     │     │ quality    │
-  │ random seed      │     └─────┬──────┘
-  └─────────────────┘           │ yes
-                                ▼
-                      ┌─────────────────┐     ┌────────────┐
-                      │    PLANNER      │────>│   CRITIC   │ score >= 0.3?
-                      │ decomposes into │     │ evaluates  │── no ─> solve without plan
-                      │ step-by-step    │     │ plan       │
-                      └─────────────────┘     └─────┬──────┘
-                                                    │ yes
-                                                    ▼
-                                          ┌─────────────────┐
-                                          │     SOLVER      │
-                                          │ follows plan    │
-                                          │ produces answer │
-                                          └────────┬────────┘
-                                                   │
-                                                   ▼
-                                          ┌─────────────────┐
-                                          │    VERIFIER     │
-                                          │ checks answer   │
-                                          │ numeric match   │
-                                          └────────┬────────┘
-                                                   │
-                                          ┌────────▼────────┐
-                                          │  Growing Dataset │
-                                          │  5 -> 6 -> 7... │
-                                          └─────────────────┘
-```
-
 ### The Four Agents
 
 | Agent | Role | Quality Gate |

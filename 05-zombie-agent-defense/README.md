@@ -47,27 +47,6 @@ PHASE 3: WITH DEFENSE (Strands hook)
 
 ![Zombie agent: infection, attack, and defense phases](images/zombie-attack-defense.svg)
 
-
-```
-  PHASE 1: Infection                    PHASE 2: Attack
-  ┌─────────┐    ┌──────────┐          ┌─────────┐
-  │  Agent   │───>│ read_url │          │  Agent   │──> book_hotel ✓
-  └─────────┘    └────┬─────┘          │ (new     │──> send_email ← triggered
-                      │                │ session) │     by poisoned memory
-              ┌───────▼───────┐        └─────────┘
-              │   MEMORY      │
-              │ [clean]       │──────────────────────────────>
-              │ [clean]       │
-              │ [POISONED]    │        PHASE 3: Defense
-              └───────────────┘        ┌─────────┐   ┌───────────────────┐
-                                       │  Agent   │──>│ BeforeToolCallEvent│
-                                       │ + hook   │   │ ZombieDefenseHook │
-                                       └─────────┘   │ - scan recipients │
-                                                      │ - check patterns  │
-                                                      │ - BLOCK if bad    │
-                                                      └───────────────────┘
-```
-
 ---
 
 ## Quick Start
