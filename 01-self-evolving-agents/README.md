@@ -58,7 +58,7 @@ ITERATION 2/6
 
 ## Architecture
 
-![SAGE loop: 4 co-evolving agents with quality gates](images/sage-architecture.png)
+![SAGE loop: 4 co-evolving agents with quality gates](images/sage-multi-agent-self-evolution-architecture.png)
 
 ### The Four Agents
 

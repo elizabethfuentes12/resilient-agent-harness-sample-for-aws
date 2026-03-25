@@ -68,7 +68,7 @@ uv run test_agents_designing_agents.py
 
 ## How It Works
 
-![Meta-agent read-execute-reflect-write loop](images/meta-agent-architecture.png)
+![Meta-agent read-execute-reflect-write loop](images/agents-designing-agents-read-execute-reflect-write-loop.png)
 
 
 ### The Read-Execute-Reflect-Write Loop

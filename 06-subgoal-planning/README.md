@@ -64,7 +64,7 @@ uv run test_subgoal_planning.py
 
 ## How It Works
 
-![Subgoal planning with milestone verification](images/subgoal-planning-flow.png)
+![Subgoal planning with milestone verification](images/subgoal-planning-milestone-verification-flow.png)
 
 ### The MiRA Pattern (3 agents)
 

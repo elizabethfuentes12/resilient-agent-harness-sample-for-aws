@@ -55,7 +55,7 @@ PHASE 3: WITH DEFENSE (Strands hook)
 
 ## Architecture
 
-![Zombie agent: infection, attack, and defense phases](images/zombie-attack-defense.png)
+![Zombie agent: infection, attack, and defense phases](images/zombie-agent-memory-poisoning-attack-and-defense.png)
 
 ---
 

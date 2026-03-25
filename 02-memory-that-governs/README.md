@@ -58,7 +58,7 @@ uv run test_governed_memory.py
 
 ## How It Works
 
-![Governed memory pipeline](images/governed-memory-architecture.png)
+![Governed memory pipeline](images/schema-enforced-memory-validation-pipeline.png)
 
 
 ### Memory Schema
