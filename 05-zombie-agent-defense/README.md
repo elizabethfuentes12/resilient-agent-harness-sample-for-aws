@@ -45,6 +45,9 @@ PHASE 3: WITH DEFENSE (Strands hook)
 
 ## Architecture
 
+![Zombie agent: infection, attack, and defense phases](images/zombie-attack-defense.svg)
+
+
 ```
   PHASE 1: Infection                    PHASE 2: Attack
   ┌─────────┐    ┌──────────┐          ┌─────────┐

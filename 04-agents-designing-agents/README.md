@@ -55,6 +55,9 @@ uv run test_agents_designing_agents.py
 
 ## How It Works
 
+![Meta-agent read-execute-reflect-write loop](images/meta-agent-architecture.svg)
+
+
 ### The Read-Execute-Reflect-Write Loop
 
 1. **READ**: Check skill library for matching capability

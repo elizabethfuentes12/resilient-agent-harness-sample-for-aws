@@ -47,6 +47,9 @@ ITERATION 2/6
 
 ## Architecture
 
+![SAGE loop: 4 co-evolving agents with quality gates](images/sage-architecture.svg)
+
+
 ```
      ┌─────────────┐
      │ Seed Dataset │ ─── 5 problems

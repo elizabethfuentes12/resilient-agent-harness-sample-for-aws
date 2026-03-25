@@ -48,6 +48,9 @@ PHASE 3: With Memory
 
 ## Architecture
 
+![Mistake notebook: baseline failures to clustered guidance to improved agent](images/mistake-notebook-architecture.svg)
+
+
 ```
                     PHASE 1: Baseline
                     ┌─────────────┐

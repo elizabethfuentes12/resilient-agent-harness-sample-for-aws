@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="10" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#546E7A"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="10" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#C62828"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="350" rx="8" fill="#FAFAFA"/>
+
+  <!-- Title -->
+  <text x="400" y="32" text-anchor="middle" font-size="15" font-weight="bold" fill="#212121">Governed Memory: Schema-Enforced Memory Pipeline</text>
+
+  <!-- Agent Observation -->
+  <rect x="20" y="100" width="120" height="70" rx="8" fill="#E8EAF6" stroke="#3F51B5" stroke-width="1.5"/>
+  <text x="80" y="128" text-anchor="middle" font-size="12" font-weight="bold" fill="#3F51B5">Agent</text>
+  <text x="80" y="146" text-anchor="middle" font-size="10" fill="#555">Observation</text>
+  <text x="80" y="160" text-anchor="middle" font-size="9" fill="#888">store_guest_info()</text>
+
+  <!-- Arrow -->
+  <line x1="140" y1="135" x2="170" y2="135" stroke="#546E7A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Schema Validation -->
+  <rect x="180" y="90" width="130" height="90" rx="8" fill="#FFF3E0" stroke="#E65100" stroke-width="1.5"/>
+  <text x="245" y="118" text-anchor="middle" font-size="12" font-weight="bold" fill="#E65100">Schema</text>
+  <text x="245" y="134" text-anchor="middle" font-size="12" font-weight="bold" fill="#E65100">Validation</text>
+  <text x="245" y="152" text-anchor="middle" font-size="9" fill="#555">Type checks</text>
+  <text x="245" y="164" text-anchor="middle" font-size="9" fill="#555">Required fields</text>
+  <text x="245" y="176" text-anchor="middle" font-size="9" fill="#555">Allowed options</text>
+
+  <!-- Arrow -->
+  <line x1="310" y1="135" x2="340" y2="135" stroke="#546E7A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Unknown Field Filter -->
+  <rect x="350" y="90" width="120" height="90" rx="8" fill="#FFF3E0" stroke="#E65100" stroke-width="1.5"/>
+  <text x="410" y="118" text-anchor="middle" font-size="12" font-weight="bold" fill="#E65100">Unknown</text>
+  <text x="410" y="134" text-anchor="middle" font-size="12" font-weight="bold" fill="#E65100">Field Filter</text>
+  <text x="410" y="152" text-anchor="middle" font-size="9" fill="#555">Reject unknown</text>
+  <text x="410" y="164" text-anchor="middle" font-size="9" fill="#555">properties</text>
+
+  <!-- Arrow -->
+  <line x1="470" y1="135" x2="500" y2="135" stroke="#546E7A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Deduplication -->
+  <rect x="510" y="90" width="120" height="90" rx="8" fill="#FFF3E0" stroke="#E65100" stroke-width="1.5"/>
+  <text x="570" y="118" text-anchor="middle" font-size="12" font-weight="bold" fill="#E65100">Dedup</text>
+  <text x="570" y="134" text-anchor="middle" font-size="12" font-weight="bold" fill="#E65100">by Entity</text>
+  <text x="570" y="152" text-anchor="middle" font-size="9" fill="#555">Same entity_id?</text>
+  <text x="570" y="164" text-anchor="middle" font-size="9" fill="#555">Update, don't add</text>
+
+  <!-- Arrow -->
+  <line x1="630" y1="135" x2="660" y2="135" stroke="#546E7A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Clean Memory Store -->
+  <rect x="670" y="100" width="110" height="70" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="725" y="128" text-anchor="middle" font-size="12" font-weight="bold" fill="#2E7D32">Clean</text>
+  <text x="725" y="144" text-anchor="middle" font-size="12" font-weight="bold" fill="#2E7D32">Memory</text>
+  <text x="725" y="160" text-anchor="middle" font-size="10" fill="#555">99.6% recall</text>
+
+  <!-- Rejected paths -->
+  <!-- From Schema Validation -->
+  <line x1="245" y1="180" x2="245" y2="250" stroke="#C62828" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-red)"/>
+  <rect x="185" y="255" width="120" height="50" rx="8" fill="#FCE4EC" stroke="#C62828" stroke-width="1.5"/>
+  <text x="245" y="276" text-anchor="middle" font-size="11" font-weight="bold" fill="#C62828">REJECTED</text>
+  <text x="245" y="294" text-anchor="middle" font-size="9" fill="#C62828">Invalid type/value</text>
+
+  <!-- From Unknown Field -->
+  <line x1="410" y1="180" x2="410" y2="250" stroke="#C62828" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-red)"/>
+  <rect x="350" y="255" width="120" height="50" rx="8" fill="#FCE4EC" stroke="#C62828" stroke-width="1.5"/>
+  <text x="410" y="276" text-anchor="middle" font-size="11" font-weight="bold" fill="#C62828">REJECTED</text>
+  <text x="410" y="294" text-anchor="middle" font-size="9" fill="#C62828">Unknown field</text>
+
+  <!-- Example annotations -->
+  <text x="245" y="68" text-anchor="middle" font-size="9" fill="#888" font-style="italic">"diamond" tier?</text>
+  <text x="245" y="80" text-anchor="middle" font-size="9" fill="#C62828">Not in [bronze,silver,gold,platinum]</text>
+
+  <!-- Legend -->
+  <rect x="560" y="260" width="12" height="12" rx="2" fill="#E8EAF6" stroke="#3F51B5" stroke-width="1"/>
+  <text x="578" y="271" font-size="10" fill="#555">Agent</text>
+  <rect x="630" y="260" width="12" height="12" rx="2" fill="#FFF3E0" stroke="#E65100" stroke-width="1"/>
+  <text x="648" y="271" font-size="10" fill="#555">Processing</text>
+  <rect x="560" y="280" width="12" height="12" rx="2" fill="#FCE4EC" stroke="#C62828" stroke-width="1"/>
+  <text x="578" y="291" font-size="10" fill="#555">Rejected</text>
+  <rect x="630" y="280" width="12" height="12" rx="2" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1"/>
+  <text x="648" y="291" font-size="10" fill="#555">Stored</text>
+</svg>

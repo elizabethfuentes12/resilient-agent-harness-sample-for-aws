@@ -55,6 +55,9 @@ uv run test_subgoal_planning.py
 
 ## How It Works
 
+![Subgoal planning with milestone verification](images/subgoal-planning-flow.svg)
+
+
 ### The MiRA Pattern (3 agents)
 
 1. **Decomposer**: Breaks task into ordered milestones
