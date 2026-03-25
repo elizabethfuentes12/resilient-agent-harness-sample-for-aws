@@ -1,6 +1,6 @@
 # Governed Memory: Schema-Enforced Memory for AI Agents
 
-[![Python](https://img.shields.io/badge/Python-3.10+-green.svg)](https://python.org) [![Strands](https://img.shields.io/badge/Strands_Agents-framework-blue.svg)](https://strandsagents.com) [![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-orange.svg)](https://platform.openai.com/)
+[![Python](https://img.shields.io/badge/Python-3.10+-green.png)](https://python.org) [![Strands](https://img.shields.io/badge/Strands_Agents-framework-blue.png)](https://strandsagents.com) [![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-orange.svg)](https://platform.openai.com/)
 
 **The Problem**: Agents store everything in memory without validation — hallucinated facts, invalid values, duplicate entries, and unknown fields. Over time, memory quality degrades and the agent starts returning incorrect information.
 
@@ -58,7 +58,7 @@ uv run test_governed_memory.py
 
 ## How It Works
 
-![Governed memory pipeline](images/governed-memory-architecture.svg)
+![Governed memory pipeline](images/governed-memory-architecture.png)
 
 
 ### Memory Schema

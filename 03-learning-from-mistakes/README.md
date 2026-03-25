@@ -1,6 +1,6 @@
 # Mistake Notebook Learning: Agents That Learn From Their Errors
 
-[![Python](https://img.shields.io/badge/Python-3.10+-green.svg)](https://python.org) [![Strands](https://img.shields.io/badge/Strands_Agents-framework-blue.svg)](https://strandsagents.com) [![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-orange.svg)](https://platform.openai.com/)
+[![Python](https://img.shields.io/badge/Python-3.10+-green.png)](https://python.org) [![Strands](https://img.shields.io/badge/Strands_Agents-framework-blue.png)](https://strandsagents.com) [![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-orange.svg)](https://platform.openai.com/)
 
 **The Problem**: AI agents repeat the same mistakes across tasks — they generate incorrect SQL, misuse JOINs, forget HAVING clauses, and miscalculate dates. Each session starts from zero with no memory of past failures.
 
@@ -56,7 +56,7 @@ PHASE 3: With Memory
 
 ## Architecture
 
-![Mistake notebook: baseline failures to clustered guidance to improved agent](images/mistake-notebook-architecture.svg)
+![Mistake notebook: baseline failures to clustered guidance to improved agent](images/mistake-notebook-architecture.png)
 
 ### Five-Component Guidance Structure
 

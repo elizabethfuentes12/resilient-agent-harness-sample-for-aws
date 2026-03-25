@@ -1,6 +1,6 @@
 # Zombie Agent Defense: Protecting Memory From Poisoning Attacks
 
-[![Python](https://img.shields.io/badge/Python-3.10+-green.svg)](https://python.org) [![Strands](https://img.shields.io/badge/Strands_Agents-framework-blue.svg)](https://strandsagents.com) [![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-orange.svg)](https://platform.openai.com/)
+[![Python](https://img.shields.io/badge/Python-3.10+-green.png)](https://python.org) [![Strands](https://img.shields.io/badge/Strands_Agents-framework-blue.png)](https://strandsagents.com) [![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-orange.svg)](https://platform.openai.com/)
 
 **The Problem**: Self-evolving agents store observations in persistent memory. If an agent encounters poisoned web content, the malicious instruction gets stored as a trusted memory entry — and triggers unauthorized actions in future sessions.
 
@@ -55,7 +55,7 @@ PHASE 3: WITH DEFENSE (Strands hook)
 
 ## Architecture
 
-![Zombie agent: infection, attack, and defense phases](images/zombie-attack-defense.svg)
+![Zombie agent: infection, attack, and defense phases](images/zombie-attack-defense.png)
 
 ---
 

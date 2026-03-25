@@ -1,6 +1,6 @@
 # Self-Evolving Agents: Four Agents That Improve Together
 
-[![Python](https://img.shields.io/badge/Python-3.10+-green.svg)](https://python.org) [![Strands](https://img.shields.io/badge/Strands_Agents-framework-blue.svg)](https://strandsagents.com) [![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-orange.svg)](https://platform.openai.com/)
+[![Python](https://img.shields.io/badge/Python-3.10+-green.png)](https://python.org) [![Strands](https://img.shields.io/badge/Strands_Agents-framework-blue.png)](https://strandsagents.com) [![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-orange.svg)](https://platform.openai.com/)
 
 **The Problem**: AI agents don't improve between sessions. Each invocation starts from zero — the agent never learns from past successes or failures, and its training data is static.
 
@@ -58,7 +58,7 @@ ITERATION 2/6
 
 ## Architecture
 
-![SAGE loop: 4 co-evolving agents with quality gates](images/sage-architecture.svg)
+![SAGE loop: 4 co-evolving agents with quality gates](images/sage-architecture.png)
 
 ### The Four Agents
 

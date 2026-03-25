@@ -1,6 +1,6 @@
 # Subgoal Planning: Stop Agents From Getting Stuck Midway
 
-[![Python](https://img.shields.io/badge/Python-3.10+-green.svg)](https://python.org) [![Strands](https://img.shields.io/badge/Strands_Agents-framework-blue.svg)](https://strandsagents.com) [![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-orange.svg)](https://platform.openai.com/)
+[![Python](https://img.shields.io/badge/Python-3.10+-green.png)](https://python.org) [![Strands](https://img.shields.io/badge/Strands_Agents-framework-blue.png)](https://strandsagents.com) [![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-orange.svg)](https://platform.openai.com/)
 
 **The Problem**: "Getting stuck midway" is the dominant failure mode for LLM agents — accounting for 42-49% of all failures. Agents lose track of progress, skip steps, or loop on the same action in multi-step tasks.
 
@@ -64,7 +64,7 @@ uv run test_subgoal_planning.py
 
 ## How It Works
 
-![Subgoal planning with milestone verification](images/subgoal-planning-flow.svg)
+![Subgoal planning with milestone verification](images/subgoal-planning-flow.png)
 
 ### The MiRA Pattern (3 agents)
 

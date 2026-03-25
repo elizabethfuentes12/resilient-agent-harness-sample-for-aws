@@ -1,6 +1,6 @@
 # Agents Designing Agents: Self-Evolving Skill Library
 
-[![Python](https://img.shields.io/badge/Python-3.10+-green.svg)](https://python.org) [![Strands](https://img.shields.io/badge/Strands_Agents-framework-blue.svg)](https://strandsagents.com) [![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-orange.svg)](https://platform.openai.com/)
+[![Python](https://img.shields.io/badge/Python-3.10+-green.png)](https://python.org) [![Strands](https://img.shields.io/badge/Strands_Agents-framework-blue.png)](https://strandsagents.com) [![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-orange.svg)](https://platform.openai.com/)
 
 **The Problem**: Agents are limited to their pre-defined tools. When they encounter a task outside their capabilities, they fail — even if the solution is straightforward.
 
@@ -68,7 +68,7 @@ uv run test_agents_designing_agents.py
 
 ## How It Works
 
-![Meta-agent read-execute-reflect-write loop](images/meta-agent-architecture.svg)
+![Meta-agent read-execute-reflect-write loop](images/meta-agent-architecture.png)
 
 
 ### The Read-Execute-Reflect-Write Loop
