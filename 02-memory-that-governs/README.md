@@ -23,7 +23,16 @@
 
 ## What This Demo Shows
 
-An agent processes hotel guest conversations. With raw memory, it stores everything (including hallucinated data). With governed memory, invalid data is rejected.
+An agent processes hotel guest conversations. The demo runs the same conversations through two memory systems and compares what gets stored.
+
+| Memory System | What it does with invalid data | Result |
+|--------------|-------------------------------|--------|
+| **Raw memory** | Stores everything without checking | Hallucinated facts pollute memory |
+| **Governed memory** | Validates against schema before storing | Invalid fields rejected, clean memory |
+
+The key comparison: when a guest says "I'm a diamond loyalty member" but the schema only allows `[bronze, silver, gold, platinum]`, governed memory rejects it. Raw memory stores it as fact.
+
+**Expected output:**
 
 ```
 Conversation: "Bob is a diamond loyalty member, wants presidential suite for $50/night"

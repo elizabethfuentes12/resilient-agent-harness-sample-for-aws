@@ -25,7 +25,15 @@ The key insight: **batch-level abstraction** captures generalizable patterns whi
 
 ## What This Demo Shows
 
-A SQL generation agent answers questions about a hotel booking database:
+A SQL generation agent answers 12 questions about a hotel booking database. The demo runs in 3 phases:
+
+| Phase | What happens | Result |
+|:-----:|-------------|--------|
+| 1 | Agent generates SQL **without** any memory of past mistakes | Some queries fail (wrong JOINs, date math errors) |
+| 2 | Failures are clustered by topic and converted into guidance entries | Mistake notebook created with 3-5 entries |
+| 3 | Agent retrieves relevant lessons before generating SQL | Previously failed queries now pass |
+
+**Expected output:**
 
 ```
 PHASE 1: Baseline (no memory)

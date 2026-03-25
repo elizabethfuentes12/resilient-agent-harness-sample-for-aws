@@ -25,13 +25,7 @@
 
 Traditional AI agents are static: each invocation starts from zero. These demos implement techniques from recent research (Sep 2025 - Mar 2026) that enable agents to **improve between sessions** without model fine-tuning.
 
-```
-Static Agent                    Self-Evolving Agent
-─────────────                   ───────────────────
-Session 1: solve task           Session 1: solve task → store experience
-Session 2: solve task (no       Session 2: retrieve experience → solve better
-           memory of session 1)  Session 3: retrieve + new patterns → solve even better
-```
+![Static agent vs self-evolving agent: memory and feedback loops make the difference](images/static-vs-evolving.svg)
 
 The key insight across all 6 demos: **agents can evolve at inference time** through structured memory, quality gates, and feedback loops. No retraining required.
 

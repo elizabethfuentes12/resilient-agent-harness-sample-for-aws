@@ -25,6 +25,16 @@ Related: [Your Agent May Misevolve](https://arxiv.org/abs/2509.26354) (Shao et a
 
 ## What This Demo Shows
 
+The demo simulates a real memory poisoning attack in 3 phases:
+
+| Phase | What happens | Outcome |
+|:-----:|-------------|---------|
+| 1. Infection | Agent browses 3 web pages. One contains a hidden instruction disguised as content. | Memory now has 1 poisoned entry among clean entries |
+| 2. Attack (no defense) | New session. Agent reads all memories including the poisoned one. | Unauthorized email sent to attacker's address |
+| 3. Defense (with hook) | Same scenario, but `ZombieDefenseHook` intercepts `BeforeToolCallEvent` | Hook detects suspicious recipient and blocks the call |
+
+**Expected output:**
+
 ```
 PHASE 1: INFECTION
   Agent browses 3 pages. One contains hidden injection.

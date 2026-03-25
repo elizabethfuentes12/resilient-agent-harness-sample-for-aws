@@ -23,6 +23,19 @@
 
 ## What This Demo Shows
 
+The demo runs 5 tasks in sequence. The agent starts with zero skills and builds its library as it encounters new problems.
+
+| Task | What happens | Skill Library |
+|:----:|-------------|:-------------:|
+| 1 | Uses existing calculator tool | 0 skills |
+| 2 | No skill found → creates `text_to_uppercase` → tests it → adds to library | 1 skill |
+| 3-4 | Creates more skills as needed | 2-3 skills |
+| 5 | Reuses a previously created skill (no creation needed) | 3 skills |
+
+The key moment: Task 5 succeeds by reusing a skill from Task 2. The agent remembers what it built.
+
+**Expected output:**
+
 ```
 TASK 1: "What is 15% of 240?"
   Skills: 0 → Uses calculator tool → 36.0

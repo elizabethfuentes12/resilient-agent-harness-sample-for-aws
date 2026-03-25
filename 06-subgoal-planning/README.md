@@ -23,7 +23,16 @@
 
 ## What This Demo Shows
 
-A multi-step travel booking task: NYC → Paris (flight + hotel) → Tokyo (flight + hotel).
+A multi-step travel booking task: NYC → Paris (flight + hotel) → Tokyo (flight + hotel). The demo runs the same task with and without subgoal planning.
+
+| Approach | How it works | Milestones completed |
+|----------|-------------|:--------------------:|
+| **Without subgoals** | Agent receives the full task in one shot | 3/5 (skips steps) |
+| **With subgoal planning** | Task decomposed into 4 verified milestones | 5/5 |
+
+The difference: without subgoals, the agent loses track of what it has and has not done. With subgoals, each step is verified before moving to the next.
+
+**Expected output:**
 
 ```
 APPROACH 1: WITHOUT SUBGOALS

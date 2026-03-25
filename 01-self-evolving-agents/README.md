@@ -25,6 +25,17 @@ The key insight: **four specialized roles** (Challenger, Planner, Solver, Critic
 
 ## What This Demo Shows
 
+The demo runs 6 iterations of the SAGE loop. Each iteration, the Challenger creates a new math problem, the Critic evaluates its quality, the Planner breaks it into steps, and the Solver attempts an answer. Problems that pass quality gates are added to a growing dataset.
+
+| What happens | What to watch for |
+|-------------|-------------------|
+| Dataset starts at 5 seed problems | Size grows each iteration (5 → 6 → 7...) |
+| Challenger generates harder variants | New problems based on random seeds |
+| Critic rejects low-quality problems | Score < 0.6 = skipped |
+| Solver follows the plan | Verified answer matches expected |
+
+**Expected output:**
+
 ```
 ITERATION 1/6
   Dataset size: 5
