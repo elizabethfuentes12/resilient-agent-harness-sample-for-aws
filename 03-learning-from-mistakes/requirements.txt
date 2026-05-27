@@ -1,5 +1,5 @@
-strands-agents>=1.27.0
-strands-agents[openai]>=1.27.0
+strands-agents>=1.41.0
+strands-agents[openai]>=1.41.0
 sentence-transformers>=3.0.0
 python-dotenv>=1.0.0
 nest-asyncio>=1.6.0
