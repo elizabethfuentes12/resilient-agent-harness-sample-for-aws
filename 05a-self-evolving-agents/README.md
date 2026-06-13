@@ -6,7 +6,7 @@
 
 **The Solution**: Four co-evolving agents (Challenger, Planner, Solver, Critic) that generate their own training data, evaluate quality, and grow a dataset of increasingly difficult problems — all without model fine-tuning.
 
-> This demo uses Strands Agents with OpenAI. Similar patterns can be applied in LangGraph, AutoGen, or other agent frameworks.
+> This demo uses Strands Agents with OpenAI. Similar patterns can be applied in LangGraph, Microsoft Agent Framework (MAF), or other agent frameworks.
 
 ---
 
@@ -20,6 +20,19 @@
 - Uses only seed data — no human-labeled training data needed
 
 The key insight: **four specialized roles** (Challenger, Planner, Solver, Critic) can co-evolve when each agent's output feeds into the others' improvement.
+
+---
+
+## Recent Advances (April-May 2026)
+
+Since SAGE and Live-Evo, newer research has expanded self-evolution techniques:
+
+- **[AEL: Agent Evolving Learning](https://arxiv.org/abs/2604.21725)** (April 2026): Thompson Sampling + LLM-driven reflection for test-time learning without retraining
+- **[EvoMaster](https://arxiv.org/abs/2604.17406)** (April 2026): Iterative hypothesis refinement achieving SOTA on 4 benchmarks with progressive knowledge accumulation
+- **[Ctx2Skill](https://arxiv.org/abs/2604.27660)** (April 2026): Self-play with Challenger-Reasoner loops for autonomous skill discovery
+- **[MemEvoBench](https://arxiv.org/abs/2604.15774)** (April 2026): First standardized benchmark for long-horizon memory safety across 36 adversarial scenarios
+
+These advances complement SAGE's co-evolution pattern with additional learning mechanisms and evaluation frameworks.
 
 ---
 

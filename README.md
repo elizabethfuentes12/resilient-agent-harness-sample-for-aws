@@ -1,10 +1,10 @@
 # How AI Agents Evolve: Self-Improving Agents Without Retraining
 
-[![License](https://img.shields.io/badge/License-MIT--0-blue.svg?style=for-the-badge)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.10+-green.svg?style=for-the-badge&logo=python)](https://python.org) [![Strands](https://img.shields.io/badge/Strands_Agents-blue.svg?style=for-the-badge)](https://strandsagents.com) [![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-orange.svg?style=for-the-badge)](https://platform.openai.com/)
+[![License](https://img.shields.io/badge/License-MIT--0-blue.svg?style=for-the-badge)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.10+-green.svg?style=for-the-badge&logo=python)](https://python.org) [![Strands](https://img.shields.io/badge/Strands_Agents-blue.svg?style=for-the-badge)](https://strandsagents.com) [![Amazon Bedrock](https://img.shields.io/badge/Amazon_Bedrock-gpt--oss-orange.svg?style=for-the-badge)](https://aws.amazon.com/bedrock/) [![AgentCore](https://img.shields.io/badge/Bedrock_AgentCore-production-green.svg?style=for-the-badge)](https://aws.amazon.com/bedrock/agentcore/)
 
-*Research-backed techniques for building AI agents that improve post-deployment: self-evolution, governed memory, mistake learning, agent-designed agents, security defenses, and subgoal planning.*
+*Research-backed techniques for building agents that don't hallucinate and don't waste tokens — then taking them to production. Governed memory, security defenses, subgoal planning, mistake learning, and multi-agent evolution, built with Strands Agents and Amazon Bedrock AgentCore.*
 
-> This repository uses Strands Agents with OpenAI. Similar patterns can be applied in LangGraph, AutoGen, or other agent frameworks.
+> Demos run on **Amazon Bedrock** (OpenAI open-weight `gpt-oss`) by default, or **OpenAI** directly with one switch. The same patterns carry over to other agent frameworks.
 
 ---
 
@@ -12,12 +12,11 @@
 
 | Project | Description | Paper |
 |---------|-------------|-------|
-| [**01 - Self-Evolving Agents**](./01-self-evolving-agents/) | Four co-evolving agents (Challenger, Planner, Solver, Critic) that generate their own training data and grow a dataset of increasingly difficult problems | ![SAGE](https://img.shields.io/badge/-SAGE-purple) |
-| [**02 - Memory That Governs**](./02-memory-that-governs/) | Schema-enforced memory that validates, deduplicates, and redacts PII before storing agent observations | ![Governed](https://img.shields.io/badge/-Governed_Memory-blue) |
-| [**03 - Learning From Mistakes**](./03-learning-from-mistakes/) | Agents that cluster past failures into a "mistake notebook" and use it as guidance for new tasks | ![Mistake](https://img.shields.io/badge/-Mistake_Notebook-red) |
-| [**04 - Agents Designing Agents**](./04-agents-designing-agents/) | A meta-agent that creates task-specific agents by generating tools and skills from experience | ![Hyperagents](https://img.shields.io/badge/-Hyperagents-green) ![Memento](https://img.shields.io/badge/-Memento--Skills-green) |
-| [**05 - Zombie Agent Defense**](./05-zombie-agent-defense/) | Detecting and defending against memory poisoning attacks that compromise self-evolving agents | ![Zombie](https://img.shields.io/badge/-Zombie_Agents-critical) |
-| [**06 - Subgoal Planning**](./06-subgoal-planning/) | Decomposing complex tasks into verifiable subgoals to prevent agents from getting stuck midway | ![MiRA](https://img.shields.io/badge/-MiRA_SGO-orange) |
+| [**01 - Memory That Governs**](./01-memory-that-governs/) | Governed memory as context engineering: a deterministic gate validates and deduplicates every write, so hallucinated facts never reach memory and recalls stay token-lean. Runs on Bedrock (gpt-oss) or OpenAI; ships to AgentCore Memory for production | ![Governed](https://img.shields.io/badge/-Governed_Memory-blue) |
+| [**02 - Zombie Agent Defense**](./02-zombie-agent-defense/) | Detecting and defending against memory poisoning attacks that compromise self-evolving agents | ![Zombie](https://img.shields.io/badge/-Zombie_Agents-critical) |
+| [**03 - Subgoal Planning**](./03-subgoal-planning/) | Decomposing complex tasks into verifiable subgoals to prevent agents from getting stuck midway and burning tokens | ![MiRA](https://img.shields.io/badge/-MiRA_SGO-orange) |
+| [**04 - Learning From Mistakes**](./04-learning-from-mistakes/) | Agents that cluster past failures into a "mistake notebook" and use it as guidance for new tasks | ![Mistake](https://img.shields.io/badge/-Mistake_Notebook-red) |
+| [**05 - Multi-Agent Evolution**](./05a-self-evolving-agents/) | _(merge in progress)_ Co-evolving agents (Challenger/Planner/Solver/Critic) and meta-agents that design other agents, consolidated into one advanced multi-agent demo | ![SAGE](https://img.shields.io/badge/-SAGE-purple) ![Memento](https://img.shields.io/badge/-Memento--Skills-green) |
 
 ---
 
@@ -27,7 +26,7 @@ Traditional AI agents are static: each invocation starts from zero. These demos 
 
 ![Static agent vs self-evolving agent: memory and feedback loops make the difference](images/how-ai-agents-evolve-static-vs-self-improving-comparison.png)
 
-The key insight across all 6 demos: **agents can evolve at inference time** through structured memory, quality gates, and feedback loops. No retraining required.
+The key insight across the demos: **agents can evolve at inference time** through structured memory, quality gates, and feedback loops — no retraining required. But "evolving" only helps if the agent stays accurate and efficient, so each demo ties back to the same question: *your AI assistant builds an agent that works in the demo — why does it fail in production, and how do you stop it from hallucinating and burning tokens?*
 
 ---
 
@@ -49,10 +48,13 @@ For implementation analysis and framework comparison, see [research/ANALYSIS.md]
 
 - Python 3.10+
 - [uv](https://docs.astral.sh/uv/) package manager
-- `OPENAI_API_KEY` environment variable
+- AWS credentials with Amazon Bedrock access (default), **or** an `OPENAI_API_KEY`
 
 **Model Configuration:**
-All demos use OpenAI with GPT-4o-mini by default. You can swap to any provider supported by Strands. See [Strands Model Providers](https://strandsagents.com/latest/user-guide/concepts/model-providers/) for configuration.
+Demos are provider-agnostic via a `get_model()` helper. By **default** they run on **Amazon
+Bedrock** using OpenAI's open-weight `gpt-oss` models (no OpenAI key required). Set
+`MODEL_BACKEND=openai` with an `OPENAI_API_KEY` to use OpenAI directly instead — the agent
+code never changes. See [Strands Model Providers](https://strandsagents.com/latest/user-guide/concepts/model-providers/).
 
 ---
 
@@ -60,13 +62,17 @@ All demos use OpenAI with GPT-4o-mini by default. You can swap to any provider s
 
 ```bash
 git clone https://github.com/elizabethfuentes12/how-agents-evolve-sample-for-aws.git
-cd how-agents-evolve-sample-for-aws/01-self-evolving-agents
+cd how-agents-evolve-sample-for-aws/01-memory-that-governs
 
 uv venv && source .venv/bin/activate
 uv pip install -r requirements.txt
-echo "OPENAI_API_KEY=your-key" > .env
 
-uv run test_self_evolving.py
+# Default: Amazon Bedrock with OpenAI's open-weight gpt-oss (uses your AWS credentials).
+uv run test_governed_memory.py
+
+# Prefer OpenAI directly? Set the backend and your key, then run the same script:
+#   echo "MODEL_BACKEND=openai"  > .env
+#   echo "OPENAI_API_KEY=sk-..." >> .env
 ```
 
 Each demo folder is self-contained with its own `requirements.txt`, `.env.example`, Python script, and Jupyter notebook.
@@ -77,8 +83,9 @@ Each demo folder is self-contained with its own `requirements.txt`, `.env.exampl
 
 | Technology | Purpose |
 |------------|---------|
-| [**Strands Agents**](https://strandsagents.com) | AI agent framework with multi-agent orchestration, hooks, and state management |
-| [**OpenAI GPT-4o-mini**](https://platform.openai.com/) | LLM backbone for all agent roles |
+| [**Strands Agents**](https://strandsagents.com) | The agent harness: agent loop, tools, hooks, state, multi-agent orchestration |
+| [**Amazon Bedrock**](https://aws.amazon.com/bedrock/) | Default model backend — OpenAI open-weight `gpt-oss` (swap to OpenAI directly with one flag) |
+| [**Amazon Bedrock AgentCore**](https://aws.amazon.com/bedrock/agentcore/) | Production runtime + managed Memory for the same agents |
 | [**OpenTelemetry**](https://opentelemetry.io/) | Distributed tracing (disabled by default in demos) |
 
 ---

@@ -6,7 +6,7 @@
 
 **The Solution**: Tool-level defense using Strands `BeforeToolCallEvent` hooks that scan and block suspicious tool calls before execution. Unlike prompt-level defenses (which fail ~85% of the time), tool-level hooks prevent the attack entirely.
 
-> This demo uses Strands Agents with OpenAI. Similar patterns can be applied in LangGraph, AutoGen, or other agent frameworks.
+> This demo uses Strands Agents with OpenAI. Similar patterns can be applied in LangGraph, Microsoft Agent Framework (MAF), or other agent frameworks.
 
 ---
 
@@ -20,6 +20,19 @@
 - The root cause: agents treat their own memory as **trusted internal state**
 
 Related: [Your Agent May Misevolve](https://arxiv.org/abs/2509.26354) (Shao et al., ICLR 2026) shows misevolution risks even without external attackers.
+
+---
+
+## Recent Advances (April-May 2026)
+
+Since Zombie Agents, newer research has developed stronger defense mechanisms:
+
+- **[AgentVisor](https://arxiv.org/abs/2604.24118)** (April 2026): Reduces attack success rate to 0.65% through semantic memory virtualization
+- **[Visual Inception](https://arxiv.org/abs/2604.16966)** (April 2026): Reveals 85% compromise rate via image-based memory poisoning. CognitiveGuard defense reduces this to 10%
+- **[MCPHunt](https://arxiv.org/abs/2604.27819)** (April 2026): Exposes 11-41% credential leakage in multi-server MCP deployments
+- **[MemEvoBench](https://arxiv.org/abs/2604.15774)** (April 2026): First standardized benchmark for memory safety across 36 adversarial scenarios
+
+These advances show that memory poisoning is a critical threat vector requiring multiple layers of defense beyond basic hook-based filtering.
 
 ---
 

@@ -6,7 +6,7 @@
 
 **The Solution**: The Mistake Notebook pattern extracts structured guidance from batch-clustered failures and retrieves it at inference time. No fine-tuning required — the LLM stays frozen while an external memory of lessons improves performance.
 
-> This demo uses Strands Agents with OpenAI. Similar patterns can be applied in LangGraph, AutoGen, or other agent frameworks.
+> This demo uses Strands Agents with OpenAI. Similar patterns can be applied in LangGraph, Microsoft Agent Framework (MAF), or other agent frameworks.
 
 ---
 
@@ -20,6 +20,18 @@
 - Single-epoch learning prevents overfitting (multi-epoch degrades test performance)
 
 The key insight: **batch-level abstraction** captures generalizable patterns while preventing overfitting to individual errors.
+
+---
+
+## Recent Advances (April-May 2026)
+
+Since Mistake Notebook Learning, newer research has validated and extended failure-learning patterns:
+
+- **[AEL: Agent Evolving Learning](https://arxiv.org/abs/2604.21725)** (April 2026): Combines Thompson Sampling with LLM-driven reflection to convert past failures into improved behavior
+- **[EvoMaster](https://arxiv.org/abs/2604.17406)** (April 2026): Iterative hypothesis refinement from failed attempts, achieving SOTA on 4 benchmarks
+- **[Evo-MedAgent](https://arxiv.org/abs/2604.14475)** (April 2026): Adaptive heuristics memory that tracks what works and what fails across tasks
+
+These advances confirm that learning from mistakes without retraining is a viable path to agent improvement.
 
 ---
 

@@ -6,7 +6,7 @@
 
 **The Solution**: An agent that creates, tests, and evolves its own skill library at runtime. When it encounters a task it cannot solve, it designs a new skill, validates it, and adds it for future use.
 
-> This demo uses Strands Agents with OpenAI. Similar patterns can be applied in LangGraph, AutoGen, or other agent frameworks.
+> This demo uses Strands Agents with OpenAI. Similar patterns can be applied in LangGraph, Microsoft Agent Framework (MAF), or other agent frameworks.
 
 ---
 
@@ -18,6 +18,18 @@
 - **+116.2%** relative accuracy improvement on HLE (Humanity's Last Exam)
 - Read-Execute-Reflect-Write continual learning loop
 - Skills are tested before being added to the library
+
+---
+
+## Recent Advances (April-May 2026)
+
+Since Memento-Skills and Hyperagents, newer research has expanded autonomous skill creation:
+
+- **[Ctx2Skill](https://arxiv.org/abs/2604.27660)** (April 2026): Self-play with Challenger-Reasoner loops for autonomous skill discovery without human intervention
+- **[EvoMaster](https://arxiv.org/abs/2604.17406)** (April 2026): Progressive knowledge accumulation through iterative skill refinement
+- **[Claw-Eval-Live](https://arxiv.org/abs/2604.28139)** (April 2026): Live benchmark for evaluating evolving agent workflows (leading models: 66.7% success)
+
+These advances confirm that agents designing their own capabilities is a viable approach, with benchmarks now available to measure progress.
 
 ---
 

@@ -13,21 +13,17 @@ Run: uv run test_mistake_notebook.py
 
 import json
 import os
-import sys
 
 from dotenv import load_dotenv
 
 load_dotenv()
 
-if not os.environ.get("OPENAI_API_KEY"):
-    print("OPENAI_API_KEY not set. Get yours at https://platform.openai.com/api-keys")
-    sys.exit(1)
-
 os.environ["OTEL_SDK_DISABLED"] = "true"
 
 from strands import Agent
-# Using OpenAI-compatible interface via Strands SDK (not direct OpenAI usage)
-from strands.models.openai import OpenAIModel
+
+# Provider-agnostic: Bedrock gpt-oss by default, or OpenAI via MODEL_BACKEND=openai.
+from model_config import get_model
 
 from data.dataset import SCHEMA, SEED_DATA, TRAIN_QUESTIONS, TEST_QUESTIONS
 import tools as sql_tools
@@ -42,7 +38,7 @@ from mistake_notebook import (
     format_lessons,
 )
 
-MODEL = OpenAIModel(model_id="gpt-4o-mini")
+MODEL = get_model()
 
 SYSTEM_PROMPT = f"""You are a SQL assistant. Answer questions about a hotel database by writing and executing SQL.
 
@@ -60,16 +56,23 @@ def ask_sql(agent: Agent, question: str) -> dict:
     return {"sql": sql_tools.last_sql, "result": sql_tools.last_result}
 
 
+def _norm(rows):
+    """Order-insensitive, value-based view of a result set so we compare CONTENT, not just
+    row count. Each row's cells are stringified and the row is sorted; the set of rows is
+    compared as a multiset-like sorted tuple."""
+    return sorted(tuple(sorted(str(c) for c in row)) for row in rows)
+
+
 def evaluate(conn, generated_sql: str, question: dict) -> bool:
-    """Check if generated SQL produces the expected number of rows."""
+    """Check if generated SQL returns the CORRECT data (not just the right row count).
+    A query that returns the right number of rows with wrong values now fails, which is
+    what makes the before/after contrast meaningful."""
     if not generated_sql:
         return False
     try:
-        cursor = conn.execute(generated_sql)
-        rows = cursor.fetchall()
-        gt_cursor = conn.execute(question["ground_truth"])
-        gt_rows = gt_cursor.fetchall()
-        return len(rows) == len(gt_rows)
+        rows = conn.execute(generated_sql).fetchall()
+        gt_rows = conn.execute(question["ground_truth"]).fetchall()
+        return _norm(rows) == _norm(gt_rows)
     except Exception:
         return False
 

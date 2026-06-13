@@ -6,7 +6,7 @@
 
 **The Solution**: Decompose tasks into verifiable milestones, verify each before proceeding, and re-plan when stuck. No fine-tuning needed — works at inference time.
 
-> This demo uses Strands Agents with OpenAI. Similar patterns can be applied in LangGraph, AutoGen, or other agent frameworks.
+> This demo uses Strands Agents with OpenAI. Similar patterns can be applied in LangGraph, Microsoft Agent Framework (MAF), or other agent frameworks.
 
 ---
 
@@ -18,6 +18,18 @@
 - **6.4% to 43%** on WebArena with Gemma3-12B (full RL training)
 - "Get Stuck Midway" = **42-49%** of all agent failures
 - Milestone-based verification via LLM-as-Judge (AutoRater)
+
+---
+
+## Recent Advances (April-May 2026)
+
+Since MiRA, newer research has validated and extended subgoal-based planning:
+
+- **[Claw-Eval-Live](https://arxiv.org/abs/2604.28139)** (April 2026): Live benchmark for evaluating multi-step workflows. Leading models achieve 66.7% success with subgoal tracking
+- **[WindowsWorld](https://arxiv.org/abs/2604.27776)** (April 2026): Exposes critical gaps in multi-application coordination (<21% success without milestone planning)
+- **[SEARL](https://arxiv.org/abs/2604.07791)** (April 2026): Integrates subgoal planning with structured experience memory for improved replanning
+
+These advances confirm that milestone-based planning is essential for long-horizon tasks and multi-step reasoning.
 
 ---
 

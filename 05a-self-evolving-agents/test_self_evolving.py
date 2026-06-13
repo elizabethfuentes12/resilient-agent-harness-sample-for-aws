@@ -7,7 +7,7 @@ Four co-evolving agents improve reasoning through iterative self-play:
 Based on: "SAGE: Multi-Agent Self-Evolution for LLM Reasoning"
 (Peng et al., Mar 2026, arXiv:2603.15255)
 
-Similar patterns can be applied in LangGraph, AutoGen, or other agent frameworks.
+Similar patterns can be applied in LangGraph, Microsoft Agent Framework (MAF), or other agent frameworks.
 
 Run: uv run test_self_evolving.py
 """
