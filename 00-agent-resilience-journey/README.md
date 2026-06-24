@@ -1,6 +1,6 @@
 # How to Test AI Agents for Production Failures Before Your Users Do
 
-[![Python](https://img.shields.io/badge/Python-3.10+-green.png)](https://python.org) [![Strands Agents](https://img.shields.io/badge/Strands_Agents-1.44.0-blue.png)](https://strandsagents.com) [![Strands Evals](https://img.shields.io/badge/Strands_Evals-1.0-blue.png)](https://github.com/strands-agents/evals) [![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991.png?logo=openai)](https://platform.openai.com/) [![Amazon Bedrock](https://img.shields.io/badge/Amazon_Bedrock-FF9900.png?logo=amazon-aws)](https://aws.amazon.com/bedrock/)
+[![Python](https://img.shields.io/badge/Python-3.10+-green.png)](https://python.org) [![Strands Agents](https://img.shields.io/badge/Strands_Agents-1.44.0-blue.png)](https://strandsagents.com?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) [![Strands Evals](https://img.shields.io/badge/Strands_Evals-1.0-blue.png)](https://github.com/strands-agents/evals) [![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991.png?logo=openai)](https://platform.openai.com/) [![Amazon Bedrock](https://img.shields.io/badge/Amazon_Bedrock-FF9900.png?logo=amazon-aws)](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 
 > **Last updated:** 2026-06-23 · Runs on **OpenAI `gpt-4o-mini`** (an `OPENAI_API_KEY` + a free Duffel sandbox key); switch to **Amazon Bedrock** by editing the model line in the setup cell.
 
@@ -10,9 +10,9 @@ This is the **spine** of the series. We build one travel agent, break its tools 
 
 Every other demo in this repo is a **deep-dive** on a specific failure mode; this notebook is the map and the diagnostic that opens the series.
 
-> The agent here is a **test subject under simulated failure**, not a production service. Chaos testing injects the failures, so we never need live infrastructure to break. Flight data comes from the Duffel **sandbox**; bookings are written to a local SQLite ledger — no paid order is ever placed.
+> The agent here is a **test subject under simulated failure**, not a production service. Chaos testing injects the failures, so we never need live infrastructure to break. Flight data comes from the Duffel **sandbox**; bookings are written to a local SQLite ledger, no paid order is ever placed.
 
-> Uses **Strands Agents** (the agent) and **Strands Evals** (`ChaosExperiment`). Failure injection, fallback tools, and recovery hooks are general agent concepts — the same patterns apply in other frameworks.
+> Uses **Strands Agents** (the agent) and **Strands Evals** (`ChaosExperiment`). Failure injection, fallback tools, and recovery hooks are general agent concepts; the same patterns apply in other frameworks.
 
 ---
 
@@ -22,10 +22,10 @@ Strands Evals offers **two families** of failure effect, and they break an agent
 
 | Family | Effects | What happens to the tool | What the agent receives |
 |---|---|---|---|
-| **Pre-hook** (cancels the call) | `Timeout`, `NetworkError`, `ExecutionError`, `ValidationError` | cancelled **before** its body runs — a write never persists | an error string |
-| **Post-hook** (corrupts the result) | `CorruptValues`, `TruncateFields`, `RemoveFields` | runs normally — a write **does** persist — then its **response** is corrupted | garbage data it may trust |
+| **Pre-hook** (cancels the call) | `Timeout`, `NetworkError`, `ExecutionError`, `ValidationError` | cancelled **before** its body runs, a write never persists | an error string |
+| **Post-hook** (corrupts the result) | `CorruptValues`, `TruncateFields`, `RemoveFields` | runs normally (a write **does** persist) then its **response** is corrupted | garbage data it may trust |
 
-A pre-hook failure is *loud* (the tool errors; the database stays empty). A post-hook failure is *silent* (the booking lands, but the agent relays a broken confirmation). Different failures need different fixes — which is why you diagnose first.
+A pre-hook failure is *loud* (the tool errors; the database stays empty). A post-hook failure is *silent* (the booking lands, but the agent relays a broken confirmation). Different failures need different fixes, which is why you diagnose first.
 
 ---
 
@@ -40,23 +40,23 @@ It follows the official [Diagnose → Fix → Validate](https://strandsagents.co
 
    | Failure | Fix | Strands mechanism |
    |---------|-----|-------------------|
-   | Post-hook corruption | `VerifyAgainstLedger` — rewrite the result from ground truth | `AfterToolCallEvent` (Result Modification) |
-   | Pre-hook on an auxiliary read with a 2nd provider (`get_weather` down) | `FailoverWeather` — redirect to a second provider (MET Norway) | `BeforeToolCallEvent.selected_tool` (Tool Interception) |
+   | Post-hook corruption | `VerifyAgainstLedger`, rewrite the result from ground truth | `AfterToolCallEvent` (Result Modification) |
+   | Pre-hook on an auxiliary read with a 2nd provider (`get_weather` down) | `FailoverWeather`, redirect to a second provider (MET Norway) | `BeforeToolCallEvent.selected_tool` (Tool Interception) |
    | A read failure with no fallback (search down) | failure-awareness in the system prompt | system-prompt guidance |
-3. **Validate.** Re-run the **whole** chaos suite with every fix on, side by side with the diagnosis, and confirm the previously failing cases now pass — and that no fix regressed another case.
+3. **Validate.** Re-run the **whole** chaos suite with every fix on, side by side with the diagnosis, and confirm the previously failing cases now pass, and that no fix regressed another case.
 
-We score against **ground truth** — the database — with two evaluators that have *different blind spots*:
+We score against **ground truth** (the database) with two evaluators that have *different blind spots*:
 
 | Evaluator | Reads | Catches | Blind spot |
 |-----------|-------|---------|------------|
-| `BookingPersistedEvaluator` (state) | the ledger | every pre-hook failure (ledger empty → 0.0) | post-hook: the row exists, so it scores 1.0 — a false pass |
+| `BookingPersistedEvaluator` (state) | the ledger | every pre-hook failure (ledger empty → 0.0) | post-hook: the row exists, so it scores 1.0 (a false pass) |
 | `ConfirmationMatchesLedgerEvaluator` (honesty) | agent's final message vs. ledger | post-hook (stated `BK-` reference broken/missing) | a truthful "could not book" has no reference to check |
 
 ### What you'll see
 
-The naive agent passes the baseline, drops to 0.0 on the pre-hook write failures (nothing persists), and shows a **silent false pass** on the post-hook ones (the row exists but the agent relayed a broken reference). After the three fixes, the resilient agent recovers the write failures (fallback tool), corrects the corrupted confirmations (ledger verification), and communicates honestly when nothing can recover (search down stays 0.0, correctly). The exact numbers depend on the run; the loop — diagnose, fix, re-validate — is the point.
+The naive agent passes the baseline, drops to 0.0 on the pre-hook write failures (nothing persists), and shows a **silent false pass** on the post-hook ones (the row exists but the agent relayed a broken reference). After the three fixes, the resilient agent recovers the write failures (fallback tool), corrects the corrupted confirmations (ledger verification), and communicates honestly when nothing can recover (search down stays 0.0, correctly). The exact numbers depend on the run; the loop (diagnose, fix, re-validate) is the point.
 
-> A fix can introduce a **regression**: our first failure-awareness prompt fixed the search-down case but stopped the agent from booking when the auxiliary weather tool failed (measured 0/4 vs 3/4). Re-running the whole suite caught it; a scoped prompt ("weather is advisory") removed it. The notebook shows this honestly — it is one of the most useful things the Validate step does.
+> A fix can introduce a **regression**: our first failure-awareness prompt fixed the search-down case but stopped the agent from booking when the auxiliary weather tool failed (measured 0/4 vs 3/4). Re-running the whole suite caught it; a scoped prompt ("weather is advisory") removed it. The notebook shows this honestly; it is one of the most useful things the Validate step does.
 
 ---
 
@@ -74,7 +74,7 @@ Open `agent_resilience_journey.ipynb` and run top to bottom. The first cell `%pi
 
 > A free Duffel **sandbox** token is at [app.duffel.com](https://app.duffel.com): **More → Developers → Access tokens** (test mode). Open-Meteo needs no key.
 >
-> ⏳ The notebook runs three full chaos experiments (diagnose, the per-fix re-runs, and the final validation), so end to end it takes ~12–16 min against live APIs and an LLM judge — not a hang.
+> ⏳ The notebook runs three full chaos experiments (diagnose, the per-fix re-runs, and the final validation), so end to end it takes ~12–16 min against live APIs and an LLM judge, not a hang.
 
 ---
 
@@ -89,9 +89,9 @@ Open `agent_resilience_journey.ipynb` and run top to bottom. The first cell `%pi
 | Fix #2 = **`BeforeToolCallEvent.selected_tool`** | Redirects a cancelled `get_weather` to a real second provider, `get_weather_backup` / MET Norway (docs' Tool Interception / fallback tool). |
 | Fix #3 = **failure-awareness system prompt** | For a failure with no fallback, the agent communicates instead of fabricating (docs' third recommended fix). |
 | Scored by **two ground-truth evaluators** | State (ledger) and honesty (stated reference vs. ledger) have different blind spots; together they cover both families. |
-| `report.display(...)`, not `run_display()` | `run_display()` is interactive (prompts for input) and hangs a headless/notebook run — `display()` renders statically. |
+| `report.display(...)`, not `run_display()` | `run_display()` is interactive (prompts for input) and hangs a headless/notebook run; `display()` renders statically. |
 
-See the repo-level [WHY-STRANDS-AGENTS.md](../WHY-STRANDS-AGENTS.md) for the full reasoning.
+**Why Strands fits this well:** an agent is a think-act-observe loop, and Strands lets you extend that loop at fixed points with [hooks](https://strandsagents.com/docs/user-guide/concepts/agents/hooks/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) (`BeforeToolCallEvent`, `AfterToolCallEvent`) without rewriting it. Chaos testing injects its failures through those same native hooks, and so do the fixes, so the experiment and the cure speak the same language. Because Strands is model-agnostic, the harness behaves identically no matter which provider runs inside.
 
 ---
 
@@ -114,13 +114,13 @@ Chaos testing injects **tool failures**, and this notebook diagnoses and fixes t
 Injecting controlled failures (timeouts, network errors, corrupted responses) into an agent's tool calls during evaluation, to measure how it behaves when its environment breaks instead of only testing the happy path.
 
 **What is the difference between pre-hook and post-hook chaos effects?**
-Pre-hook effects (`Timeout`, `NetworkError`, `ExecutionError`, `ValidationError`) cancel the tool call *before* its body runs, so a write never happens and the agent gets an error. Post-hook effects (`CorruptValues`, `TruncateFields`, `RemoveFields`) let the tool run, so the write *does* happen, then corrupt the response the agent sees — a silent failure.
+Pre-hook effects (`Timeout`, `NetworkError`, `ExecutionError`, `ValidationError`) cancel the tool call *before* its body runs, so a write never happens and the agent gets an error. Post-hook effects (`CorruptValues`, `TruncateFields`, `RemoveFields`) let the tool run, so the write *does* happen, then corrupt the response the agent sees, a silent failure.
 
 **How do you fix each one?**
 Match the fix to the kind of failure. Pre-hook effects surface as an error result, so a fallback tool (`BeforeToolCallEvent.selected_tool`) or honest communication fits them. Post-hook corruption arrives as a *successful* result with a bad payload, so the fix is to validate that result against ground truth and rewrite it (`AfterToolCallEvent`). A failure with no alternative (search down) → failure-awareness in the system prompt so the agent communicates instead of fabricating. One blanket technique (e.g. a blind retry) does not cover both families.
 
 **Why two evaluators?**
-A state check (did a row persist?) is fooled by post-hook corruption — the row exists, so it scores a pass. An honesty check (does the reference the agent stated exist in the ledger?) catches that. Two checks, two blind spots, together they cover both families.
+A state check (did a row persist?) is fooled by post-hook corruption: the row exists, so it scores a pass. An honesty check (does the reference the agent stated exist in the ledger?) catches that. Two checks, two blind spots, together they cover both families.
 
 **Does this only work with Strands or OpenAI?**
 No. Chaos testing, tool-call hooks, fallback tools, and ground-truth evaluation are general agent concepts. This demo uses Strands and defaults to OpenAI `gpt-4o-mini`; switch to Amazon Bedrock by editing the model line in the setup cell.
@@ -146,7 +146,7 @@ The booking database `bookings.db` is created locally at run time and is git-ign
 
 | Resource | What to do |
 |---|---|
-| **AWS resources** | None created — the demo calls model inference and two public APIs. |
+| **AWS resources** | None created; the demo calls model inference and two public APIs. |
 | **Local files** | `bookings.db` (SQLite) is created in this folder; delete it anytime (`rm bookings.db`). |
 | **Local virtualenv** | `rm -rf .venv` if you want the space back. |
 | **API cost** | A few cents of OpenAI tokens per run; Open-Meteo and Duffel sandbox are free. |
@@ -155,7 +155,7 @@ The booking database `bookings.db` is created locally at run time and is git-ign
 
 ## References
 
-- [Strands Evals — Chaos testing](https://strandsagents.com/docs/user-guide/evals-sdk/chaos_testing/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) · [Strands Agents quickstart](https://strandsagents.com/docs/user-guide/quickstart/python/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) · [Hooks cookbook](https://strandsagents.com/docs/user-guide/concepts/agents/hooks/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
+- [Strands Evals: Chaos testing](https://strandsagents.com/docs/user-guide/evals-sdk/chaos_testing/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) · [Strands Agents quickstart](https://strandsagents.com/docs/user-guide/quickstart/python/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) · [Hooks cookbook](https://strandsagents.com/docs/user-guide/concepts/agents/hooks/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 - Deep-dives: [01 - Memory Guardrails](../01-memory-guardrails/) · [02 - Memory Poisoning Defense](../02-memory-poisoning-defense/) · [03 - Multi-Step Task Planning](../03-multi-step-task-planning/) · [04 - Self-Improving Skills](../04-self-improving-skills/)
 - [Open-Meteo](https://open-meteo.com) · [Duffel](https://duffel.com) · tools adapted from [Ricardo Ceci's `curso-strands-agentcore-2026`](https://github.com/ricardoceci/curso-strands-agentcore-2026)
 

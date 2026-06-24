@@ -235,3 +235,10 @@ test.json
 
 # Cut / abandoned demo — kept locally for reference, not published
 _cut/
+
+# AgentCore production path for demo 01 — not covered yet, kept locally for a later post
+01-memory-guardrails/memory_guardrails_agent.py
+01-memory-guardrails/_teardown.py
+01-memory-guardrails/rules_store.py
+01-memory-guardrails/agent_requirements.txt
+01-memory-guardrails/_deploy_state.json
