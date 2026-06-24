@@ -1,0 +1,12 @@
+# Local demo (test_memory_guardrails.py)
+strands-agents>=1.43.0
+strands-agents[openai]>=1.43.0   # only needed for the OpenAI backend in the local demo
+python-dotenv>=1.0.0
+nest-asyncio>=1.6.0
+requests>=2.32.0   # real Duffel fare capture for the ground-truth cross-check
+
+# Production (memory_guardrails_agent.py) — AgentCore Runtime + Memory + DynamoDB rules.
+# The container itself installs only agent_requirements.txt (Bedrock-only, no OpenAI).
+bedrock-agentcore>=0.1.0
+bedrock-agentcore-starter-toolkit>=0.1.0   # deploy to AgentCore Runtime via CodeBuild
+boto3>=1.40.0

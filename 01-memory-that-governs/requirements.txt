@@ -1,8 +1,0 @@
-# Local / open-source scenario (test_governed_memory.py)
-strands-agents>=1.41.0
-strands-agents[openai]>=1.41.0   # only needed if MODEL_BACKEND=openai
-python-dotenv>=1.0.0
-nest-asyncio>=1.6.0
-
-# Production scenario (test_governed_memory_agentcore.py) — AgentCore Memory
-bedrock-agentcore>=0.1.0

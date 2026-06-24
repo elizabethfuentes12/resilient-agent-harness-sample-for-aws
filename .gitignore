@@ -3,6 +3,13 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+# AgentCore deploy scaffolding (toolkit-generated, may contain account IDs / ARNs — never commit)
+.bedrock_agentcore.yaml
+.dockerignore
+Dockerfile
+_deploy_state.json
+*.log
+
 # C extensions
 *.so
 
@@ -60,6 +67,7 @@ cover/
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
+bookings.db
 
 # Flask stuff:
 instance/
@@ -140,6 +148,9 @@ celerybeat.pid
 .venv
 env/
 venv/
+
+# Strands FileSessionManager demo output (created and cleaned up at runtime)
+.sessions/
 ENV/
 env.bak/
 venv.bak/
@@ -209,3 +220,18 @@ __marimo__/
 # Project-specific
 mistake_notebook.jsonl
 *.DS_Store
+
+# Blog drafts — authored here, published elsewhere; not part of the sample repo
+blog-how-agents-evolve/
+
+# Internal working docs — not part of the published sample
+research/
+WHY-STRANDS-AGENTS.md
+REWORK-PLAN.md
+test.json
+
+# Local tooling / agent config
+.claude/
+
+# Cut / abandoned demo — kept locally for reference, not published
+_cut/

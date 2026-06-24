@@ -1,0 +1,6 @@
+# Container dependencies for the AgentCore Runtime deploy (memory_guardrails_agent.py).
+# Bedrock only — the deployed agent uses BedrockModel (gpt-oss in the cloud), so there is
+# NO OpenAI dependency and no OpenAI key in the container.
+strands-agents>=1.41.0
+bedrock-agentcore>=0.1.0
+boto3>=1.40.0
