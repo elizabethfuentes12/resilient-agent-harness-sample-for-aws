@@ -24,6 +24,14 @@ It's dangerous specifically because the agent treats its own memory as **interna
 
 ---
 
+## How does this relate to prompt injection?
+
+Prompt injection is when text the model reads carries an instruction it then follows. *Direct* injection is typed by the user; *indirect* injection hides in content the agent reads (a web page, a document, an email). Memory poisoning is indirect injection with a long fuse: the agent doesn't read the instruction once and move on, it **stores** it and acts on it in a later session, where it looks like its own trusted state.
+
+So the defense here is the one security researchers recommend for prompt injection generally: don't try to detect the malicious text (an attacker can rephrase it forever), gate the dangerous **action** at the tool boundary. This demo blocks one action (sending email to a non-allowlisted domain); the same tool-boundary pattern is how you contain prompt injection whenever an agent can take a consequential action on text it didn't write.
+
+---
+
 ## How does this demo work?
 
 The demo runs a hotel-booking agent through three phases. The "memory" is the agent's **native Strands `agent.state`**, and it's saved to disk with a **`FileSessionManager`**, so "a later session" is a *real* restart, not a fake reset.
