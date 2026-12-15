@@ -124,6 +124,7 @@ uv pip install -r requirements.txt
 
 # Default: OpenAI gpt-4o-mini (just an API key to try; Strands runs any provider).
 echo "OPENAI_API_KEY=sk-..." > .env
+echo "DUFFEL_API_KEY=duffel_test_..." >> .env   # free sandbox token from app.duffel.com
 uv run test_memory_poisoning_defense.py
 
 # Prefer Amazon Bedrock (no OpenAI key; uses your AWS credentials)? Edit the model block at the

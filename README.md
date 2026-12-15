@@ -24,7 +24,7 @@
 | [**01 - Memory Guardrails**](./01-memory-guardrails/) | Stop AI agent hallucinations: a native Strands `BeforeToolCallEvent` hook validates every memory write *before* it happens, so a hallucinated fact never reaches memory and recalls stay correct and token-lean. Memory is native `agent.state` persisted by a `FileSessionManager`, so the demo proves it across a real session restart. | ![Memory Guardrails](https://img.shields.io/badge/-Memory_Guardrails-blue) |
 | [**02 - Memory Poisoning Defense**](./02-memory-poisoning-defense/) | A poisoned note in the agent's own memory survives a restart and triggers data exfiltration, until a deterministic `BeforeToolCallEvent` gate blocks the dangerous action at the tool boundary. Memory in native `agent.state` plus `FileSessionManager`, so the cross-session attack is real, not faked. | ![Memory Poisoning](https://img.shields.io/badge/-Memory_Poisoning-critical) |
 | [**03 - Multi-Step Task Planning**](./03-multi-step-task-planning/) | An agent books a multi-flight trip, trusts each tool's "confirmed", and ships a trip with a flight silently missing. A native Strands multi-agent **Graph** (executor and verifier nodes, a conditional retry edge) verifies each flight against the backend and re-books the one that failed. | ![MiRA](https://img.shields.io/badge/-MiRA-orange) |
-| [**04 - Self-Improving AI Agents**](./04-self-improving-skills/) | An agent turns repeated reasoning into a tool it writes itself, using Strands' native meta-tooling (`editor`, `load_tool`, `shell`), then reuses that tool for an exact answer every time instead of re-reasoning (and miscounting) on every call. The honest trade: writing the tool costs *more* tokens up front; the win is reuse and correctness. Memento-Skills pattern. | ![Memento](https://img.shields.io/badge/-Memento--Skills-green) |
+| [**04 - Self-Improving AI Agents**](./04-self-improving-skills/) | An agent turns repeated reasoning into a skill it writes itself: it writes a small Python skill, unit-tests it in an isolated **Amazon Bedrock AgentCore Code Interpreter** session (never on your machine), then reuses it for an exact answer instead of re-reasoning (and possibly miscounting) on every call. The honest trade: writing the skill costs *more* tokens up front; the win is reuse and verifiable correctness. Needs AWS credentials. Memento-Skills pattern. | ![Memento](https://img.shields.io/badge/-Memento--Skills-green) |
 
 ---
 
@@ -59,6 +59,8 @@ Each demo implements a specific, peer-reviewed result. These papers were verifie
 - Python 3.10+
 - [uv](https://docs.astral.sh/uv/) package manager
 - An `OPENAI_API_KEY` (default), **or** AWS credentials with Amazon Bedrock access
+- A free [Duffel](https://app.duffel.com) sandbox token (`DUFFEL_API_KEY`) for the travel demos
+- Demo 04 also needs AWS credentials for Amazon Bedrock AgentCore Code Interpreter, and Python 3.12+ (see its README)
 
 **Model Configuration:**
 Each demo declares its model **inline at the top of the script**. Strands is model-agnostic, so
@@ -86,7 +88,7 @@ OPENAI_API_KEY=sk-... uv run test_memory_guardrails.py
 # test_memory_guardrails.py to use BedrockModel (no OpenAI key; uses your AWS credentials).
 ```
 
-Each demo folder is self-contained with its own `requirements.txt`, `.env.example`, Python script, and Jupyter notebook.
+Each demo folder is self-contained with its own `requirements.txt`, `.env.example`, and Jupyter notebook; demos 01 to 04 also ship a Python script. Demos 01 to 03 also need `DUFFEL_API_KEY`; demo 04 also needs AWS credentials.
 
 ---
 

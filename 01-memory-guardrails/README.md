@@ -56,7 +56,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 # OpenAI backend (default in the local file)
-OPENAI_API_KEY=sk-... python test_memory_guardrails.py
+OPENAI_API_KEY=sk-... DUFFEL_API_KEY=duffel_test_... python test_memory_guardrails.py   # free sandbox token: app.duffel.com
 
 # Or Amazon Bedrock with Claude (uses your AWS credentials, no OpenAI key) —
 #   edit the model block at the top of test_memory_guardrails.py to use BedrockModel
