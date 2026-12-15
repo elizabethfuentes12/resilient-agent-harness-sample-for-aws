@@ -111,10 +111,16 @@ class NumberAnswer(BaseModel):
 SKILL_LIBRARY: list[dict] = []
 
 # Model-written code is untrusted: it runs in an isolated AgentCore Code Interpreter session,
-# never in this process. The session starts on first use and stops when Python exits.
+# never in this process. The session stops when Python exits.
 AWS_REGION = os.environ.get("AWS_REGION", "us-west-2")
 SANDBOX = CodeInterpreter(AWS_REGION)
 atexit.register(SANDBOX.stop)
+
+
+def start_sandbox() -> None:
+    """Start the sandbox session with a 1-hour TTL (the SDK default is 15 minutes)."""
+    if not SANDBOX.session_id:
+        SANDBOX.start(session_timeout_seconds=3600)
 
 
 def _exec_skill(code: str, fares: list[float]) -> str:
@@ -219,7 +225,7 @@ def test_skill(code: str, test_input: list[float], expected: str) -> bool:
     """Run the freshly written skill on a tiny known case before trusting it."""
     try:
         return _numbers_equal(_exec_skill(code, test_input).strip(), expected)
-    except Exception:
+    except RuntimeError:  # the skill failed; AWS errors (credentials, IAM) propagate
         return False
 
 
@@ -274,6 +280,7 @@ def run_static(tasks: list[dict]) -> dict:
 # ============================================================
 def run_evolving(tasks: list[dict]) -> dict:
     print("\n" + "=" * 66 + "\nAFTER — evolving agent (writes + tests + reuses its own skills)\n" + "=" * 66)
+    start_sandbox()
     SKILL_LIBRARY.clear()
     meter = Meter()
     solved = built = reused = 0
@@ -324,6 +331,7 @@ def main():
     print("Pattern: Memento-Skills (arXiv:2603.18743), a concrete form of SAGE self-evolution (arXiv:2603.15255)")
     print("Same model, same tasks, REAL Duffel fares. Metric: tokens + whether the answer is VERIFIED.\n")
 
+    start_sandbox()  # fail on missing AWS access before spending model tokens
     capture_fares()
     tasks = build_tasks()
 

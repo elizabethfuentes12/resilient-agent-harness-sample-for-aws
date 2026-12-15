@@ -30,13 +30,13 @@ It runs four fare-math tasks over real Duffel fares (a 4th task repeats the firs
 BEFORE — static agent (fixed toolset, re-reasons every fare math)
   Task 1: total of all JFK-CDG fares                   -> WRONG (expected ...)
   ...
-  solved exactly: 2/4  |  model tokens spent: ...  |  skills built: 0  |  reuses: 0
+  solved exactly: .../4  |  model tokens spent: ...  |  skills built: 0  |  reuses: 0
 
 AFTER — evolving agent (writes + tests + reuses its own skills)
   Task 1: total of all JFK-CDG fares                   -> exact | built + unit-tested 'total_fares' (library now 1)
   ...
   Task 4: ...                                          -> exact | REUSED 'total_fares' (0 model tokens)
-  solved exactly: 4/4  |  model tokens spent: ...  |  skills built: 3  |  reuses: 1
+  solved exactly: .../4  |  model tokens spent: ...  |  skills built: ...  |  reuses: ...
 
   Deterministic check — each built skill returns the EXACT reference value:
     [+] total_fares        -> ...  (expected ...)
@@ -58,9 +58,13 @@ from bedrock_agentcore.tools import CodeInterpreter
 SANDBOX = CodeInterpreter("us-west-2")
 skill_code = "result = round(sum(fares), 2)"   # what the agent wrote
 program = "fares = [229.92, 360.67, 395.14]\nresult = None\n" + skill_code + "\nprint(result)"
-response = SANDBOX.execute_code(program, clear_context=True)
-for event in response["stream"]:
-    print(event["result"]["structuredContent"]["stdout"])   # the skill's exact answer
+SANDBOX.start(session_timeout_seconds=3600)
+try:
+    response = SANDBOX.execute_code(program, clear_context=True)
+    for event in response["stream"]:
+        print(event["result"]["structuredContent"]["stdout"])   # the skill's exact answer
+finally:
+    SANDBOX.stop()
 ```
 
 The skill built for task 1 is reused on task 4. Agent-written code never runs in your Python process or on your laptop's shell.
@@ -84,7 +88,7 @@ The skill built for task 1 is reused on task 4. Agent-written code never runs in
 
 ```bash
 cd 04-self-improving-skills
-uv venv && source .venv/bin/activate
+uv venv -p 3.12 && source .venv/bin/activate
 uv pip install -r requirements.txt
 
 # Default: OpenAI gpt-4o-mini (just an API key to try; Strands runs any provider).
@@ -94,7 +98,7 @@ echo "AWS_REGION=us-west-2" >> .env              # AgentCore Code Interpreter re
 uv run test_self_improving_skills.py
 ```
 
-You also need AWS credentials (for example `aws configure` or `AWS_PROFILE`) whose identity can start, invoke and stop AgentCore Code Interpreter sessions (`bedrock-agentcore:StartCodeInterpreterSession`, `InvokeCodeInterpreter`, `StopCodeInterpreterSession`) on the AWS-managed `aws.codeinterpreter.v1` interpreter.
+You also need AWS credentials (for example `aws configure` or `AWS_PROFILE`) whose identity can start, invoke and stop AgentCore Code Interpreter sessions (`bedrock-agentcore:StartCodeInterpreterSession`, `InvokeCodeInterpreter`, `StopCodeInterpreterSession`) on the AWS-managed interpreter, resource `arn:aws:bedrock-agentcore:<region>:aws:code-interpreter/aws.codeinterpreter.v1`. The script starts the session before any model call, so missing access fails fast.
 
 The notebook (`test_self_improving_skills.ipynb`) tells the same story step by step by calling the functions in `test_self_improving_skills.py`: the static agent re-reasoning, then the agent writing and testing one skill (it prints the code), then the full build-and-reuse loop.
 
