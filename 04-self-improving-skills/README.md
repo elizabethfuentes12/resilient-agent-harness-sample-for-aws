@@ -21,7 +21,7 @@ It runs four fare-math tasks over real Duffel fares (a 4th task repeats the firs
 | | Static agent | Self-improving agent |
 |---|---|---|
 | How it answers | Re-reasons every task by hand | Writes a skill once, unit-tests it in a sandbox, reuses it |
-| Correctness | Misses the long sums; **0/4 verifiable** | Exact, and verifiable (a skill that passed its test is deterministic) |
+| Correctness | Can miss the long sums, and **0/4 are verifiable** (even a right answer is only "probably right") | Exact and verifiable when the skill passes its test; a skill that passed is deterministic |
 | Tokens | Re-pays full reasoning every call | Pays once to author a skill; every run after that costs **zero model tokens** |
 
 ### What you'll see (shape of the output; numbers vary per run)
@@ -42,7 +42,7 @@ AFTER — evolving agent (writes + tests + reuses its own skills)
     [+] total_fares        -> ...  (expected ...)
 ```
 
-> **Read the tokens honestly.** Authoring and testing a skill costs tokens once. The win is **reuse + correctness**: the static agent re-pays its full reasoning cost on every repeat *and keeps missing the hard sums*, while the self-improving agent runs the skill it already banked for zero model tokens.
+> **Read the tokens honestly.** Authoring and testing a skill costs tokens once. The win is **reuse + correctness**: the static agent re-pays its full reasoning cost on every repeat *and can keep missing the hard sums*, while the self-improving agent runs the skill it already banked for zero model tokens.
 
 ---
 
@@ -131,10 +131,10 @@ The thesis holds at every scale: **deterministic work belongs in a tool the agen
 No, it's a single agent improving its own toolkit. It does not use `GraphBuilder`/`Swarm`. The "self-improvement" is the agent writing, testing and reusing its own skills.
 
 **Does the self-improving agent use fewer tokens?**
-Authoring a skill costs tokens once. After that, every run of the skill (including the task-4 reuse) costs zero model tokens, while the static agent re-pays its full reasoning cost each time and keeps missing the hard sums.
+Authoring a skill costs tokens once. After that, every run of the skill (including the task-4 reuse) costs zero model tokens, while the static agent re-pays its full reasoning cost each time and can keep missing the hard sums.
 
 **Why does the static agent get answers wrong?**
-Summing six real fares with decimals is a genuine weakness for a small model; it approximates and can't tell it's wrong. That's deterministic work that belongs in code. The self-improving agent writes that code once and is then exact.
+Summing many real fares with decimals is a known weakness for a small model; when it slips, it can't tell it's wrong, and even a right answer is unverifiable. That's deterministic work that belongs in code. The self-improving agent writes that code once and, once the skill passes its test, gets the exact value from then on. The demo is non-deterministic: `gpt-4o-mini` may get some static answers right, and a generated skill may need its one retry.
 
 **Is it safe to run agent-written code?**
 The demo treats agent-written code as untrusted and never runs it on your machine. Every unit test and run goes to an isolated [AgentCore Code Interpreter](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) session. Avoid restricted-builtins `exec` or a host shell for model-written code: neither is a sandbox.
