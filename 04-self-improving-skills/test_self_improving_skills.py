@@ -43,12 +43,18 @@ agent's marginal cost is ~0.
 The notebook imports the functions from THIS file and calls them, so the script and notebook
 run the exact same code and cannot drift apart.
 
-Model: OpenAI gpt-4o-mini by default, so it runs locally with only an OPENAI_API_KEY (plus a
-free DUFFEL_API_KEY). Edit the model block near the top to switch to Amazon Bedrock.
+Model: OpenAI gpt-4o-mini by default (OPENAI_API_KEY plus a free DUFFEL_API_KEY). Edit the model
+block near the top to switch to Amazon Bedrock.
+
+Agent-written skills never run on your machine: every skill test and execution runs in an
+isolated Amazon Bedrock AgentCore Code Interpreter session, so you also need AWS credentials
+(AWS_REGION, default us-west-2).
 
 Run: uv run test_self_improving_skills.py
 """
 
+import atexit
+import json
 import os
 
 from dotenv import load_dotenv
@@ -56,6 +62,7 @@ from dotenv import load_dotenv
 load_dotenv()
 os.environ["OTEL_SDK_DISABLED"] = "true"
 
+from bedrock_agentcore.tools import CodeInterpreter
 from pydantic import BaseModel, Field
 from strands import Agent
 
@@ -70,7 +77,7 @@ MODEL = OpenAIModel(model_id="gpt-4o-mini")  # api_key read from the OPENAI_API_
 # from strands.models import BedrockModel
 # MODEL = BedrockModel(model_id="openai.gpt-oss-120b-1:0", region_name="us-west-2")
 
-if not os.environ.get("OPENAI_API_KEY"):
+if type(MODEL).__name__ == "OpenAIModel" and not os.environ.get("OPENAI_API_KEY"):
     raise ValueError(
         "OPENAI_API_KEY not set. Get a key at https://platform.openai.com/api-keys and add it "
         "to a .env file, or switch to Amazon Bedrock by editing the model block at the top."
@@ -103,21 +110,25 @@ class NumberAnswer(BaseModel):
 # so reuse is matched deterministically, not by fuzzy description text.
 SKILL_LIBRARY: list[dict] = []
 
-# Restricted builtins for sandboxed skill execution (no imports, no I/O).
-SAFE_BUILTINS = {
-    "len": len, "int": int, "float": float, "str": str, "list": list,
-    "dict": dict, "range": range, "sum": sum, "max": max, "min": min,
-    "sorted": sorted, "enumerate": enumerate, "zip": zip, "map": map,
-    "abs": abs, "round": round, "set": set, "tuple": tuple, "bool": bool,
-}
+# Model-written code is untrusted: it runs in an isolated AgentCore Code Interpreter session,
+# never in this process. The session starts on first use and stops when Python exits.
+AWS_REGION = os.environ.get("AWS_REGION", "us-west-2")
+SANDBOX = CodeInterpreter(AWS_REGION)
+atexit.register(SANDBOX.stop)
 
 
 def _exec_skill(code: str, fares: list[float]) -> str:
-    """Execute skill code in a restricted sandbox (no imports, no I/O). Pure Python — uses
-    ZERO model tokens. That is the whole point: once written, a skill runs for free."""
-    local_vars = {"fares": list(fares), "result": None}
-    exec(code, {"__builtins__": SAFE_BUILTINS}, local_vars)  # nosec B102 — sandboxed, restricted builtins, no imports
-    return str(local_vars.get("result", ""))
+    """Run skill code in the AgentCore Code Interpreter sandbox. Uses ZERO model tokens —
+    that is the whole point: once written, a skill runs for free."""
+    program = f"fares = {json.dumps(list(fares))}\nresult = None\n{code}\nprint(result)"
+    response = SANDBOX.execute_code(program, clear_context=True)
+    for event in response["stream"]:
+        out = event.get("result", {})
+        run = out.get("structuredContent", {})
+        if out.get("isError") or run.get("exitCode"):
+            raise RuntimeError(run.get("stderr") or "skill failed in the sandbox")
+        return run.get("stdout", "").strip()
+    raise RuntimeError("no result from the Code Interpreter")
 
 
 # ============================================================
@@ -269,7 +280,7 @@ def run_evolving(tasks: list[dict]) -> dict:
     for i, task in enumerate(tasks, 1):
         existing = find_skill(task["cap"])
         if existing:
-            ans = _exec_skill(existing["code"], task["fares"])  # pure Python: 0 model tokens
+            ans = _exec_skill(existing["code"], task["fares"])  # sandboxed code: 0 model tokens
             reused += 1
             note = f"REUSED '{existing['name']}' (0 model tokens)"
         else:
@@ -341,9 +352,8 @@ def main():
     print("  already banked the tools — its marginal cost is ~0 and its answers stay exact. Evolution")
     print("  here is the ARCHITECTURE amortizing deterministic work into verified, reusable tools.")
     if proof_ok:
-        print("\n  [+] Every built skill returns the exact reference value, deterministically. In production")
-        print("      this is AgentCore: a tool/skill registry + isolated runtime, so the tools an agent")
-        print("      earns persist and are governed, not re-guessed each session.")
+        print("\n  [+] Every built skill returns the exact reference value, deterministically, and ran in")
+        print("      an isolated AgentCore Code Interpreter session, never on this machine.")
     print("\n  (gpt-4o-mini is non-deterministic: token totals vary per run, and a generated skill may")
     print("   occasionally need its one retry to pass the unit test. The loop — not luck — is the point.)")
 

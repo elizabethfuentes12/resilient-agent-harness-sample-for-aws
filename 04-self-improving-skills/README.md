@@ -1,16 +1,16 @@
 # Self-Improving AI Agents: Turn Repeated Reasoning Into Tools the Agent Writes Itself
 
-[![Python](https://img.shields.io/badge/Python-3.10+-green.png)](https://python.org) [![Strands Agents](https://img.shields.io/badge/Strands_Agents-1.44.0-blue.png)](https://strandsagents.com?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) [![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991.png?logo=openai)](https://platform.openai.com/) [![Amazon Bedrock](https://img.shields.io/badge/Amazon_Bedrock-FF9900.png?logo=amazon-aws)](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
+[![Python](https://img.shields.io/badge/Python-3.12+-green.png)](https://python.org) [![Strands Agents](https://img.shields.io/badge/Strands_Agents-1.69.0-blue.png)](https://strandsagents.com?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) [![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991.png?logo=openai)](https://platform.openai.com/) [![Amazon Bedrock AgentCore](https://img.shields.io/badge/AgentCore-Code_Interpreter-FF9900.png?logo=amazon-aws)](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 
-> **Last updated:** 2026-06-23 · Defaults to **OpenAI `gpt-4o-mini`** (just an `OPENAI_API_KEY` to try; that's a cloud API call, not a local model). Strands is model-agnostic, so switch to **Amazon Bedrock**, Anthropic, or a local Ollama model by editing the model block at the top.
+> **Last updated:** 2026-12-15 · Defaults to **OpenAI `gpt-4o-mini`** (a cloud API call, not a local model). Strands is model-agnostic, so switch to **Amazon Bedrock**, Anthropic, or a local Ollama model by editing the model block at the top. Agent-written code runs in **Amazon Bedrock AgentCore Code Interpreter**, so you also need AWS credentials.
 
-**A runnable demo of an AI agent that writes its own Python tools at runtime (using Strands' native meta-tooling: `editor`, `load_tool`, `shell`) so deterministic work is computed exactly by a tool the agent authored, instead of re-reasoned (and miscounted) on every call.**
+**A runnable demo of an AI agent that writes its own small Python skills at runtime, unit-tests them, and reuses them, so deterministic work is computed exactly by code the agent authored instead of re-reasoned (and miscounted) on every call. The agent-written code never runs on your machine: it runs in an isolated AgentCore Code Interpreter session.**
 
 ## The short version (no jargon)
 
-Production sends the same deterministic work a thousand times: total these fares, count the ones over budget. A **static** agent re-derives each answer by hand every time: it burns tokens, and on long sums it's one slip from a confident wrong total it can't verify. A **self-improving** agent does what a developer would: it **writes a small tool, loads it into itself, and reuses it**, so the work is done exactly, by code, from then on.
+Production sends the same deterministic work a thousand times: total these fares, count the ones over budget. A **static** agent re-derives each answer by hand every time: it burns tokens, and on long sums it's one slip from a confident wrong total it can't verify. A **self-improving** agent does what a developer would: it **writes a small skill, tests it, and reuses it**, so the work is done exactly, by code, from then on.
 
-> This is a *single* agent improving its own toolkit (the Memento-Skills pattern), not a multi-agent system. It uses Strands' documented [meta-tooling](https://strandsagents.com/docs/examples/python/meta_tooling/): the agent gets `editor` + `load_tool` + `shell` and writes its own `@tool` file. The pattern carries over to other frameworks.
+> This is a *single* agent improving its own toolkit (the Memento-Skills pattern), not a multi-agent system. The agent returns each skill as a validated `Skill` object (native structured output), and every test and run of that code happens in a sandbox. The pattern carries over to other frameworks.
 
 ---
 
@@ -20,55 +20,50 @@ It runs four fare-math tasks over real Duffel fares (a 4th task repeats the firs
 
 | | Static agent | Self-improving agent |
 |---|---|---|
-| How it answers | Re-reasons every task by hand | Writes a tool once with meta-tooling, loads it, reuses it |
-| Correctness | Misses the long sums; **0/4 verifiable** | Exact, and verifiable (a tool that runs is deterministic) |
-| Tokens | Re-pays full reasoning every call | **Expensive to build** a tool up front; reuse is a plain tool call |
+| How it answers | Re-reasons every task by hand | Writes a skill once, unit-tests it in a sandbox, reuses it |
+| Correctness | Misses the long sums; **0/4 verifiable** | Exact, and verifiable (a skill that passed its test is deterministic) |
+| Tokens | Re-pays full reasoning every call | Pays once to author a skill; every run after that costs **zero model tokens** |
 
-### What you'll see (real output from an OpenAI `gpt-4o-mini` run)
+### What you'll see (shape of the output; numbers vary per run)
 
 ```
-BEFORE — static agent (re-reasons every time)
-  Task 1: total of all JFK-CDG fares          -> WRONG
+BEFORE — static agent (fixed toolset, re-reasons every fare math)
+  Task 1: total of all JFK-CDG fares                   -> WRONG (expected ...)
   ...
-  solved exactly: 2/4  |  model tokens: 814
+  solved exactly: 2/4  |  model tokens spent: ...  |  skills built: 0  |  reuses: 0
 
-AFTER — the agent writes its own tools (editor / load_tool / shell)
-  --- the tool the agent wrote (tools/total_fares.py) ---
-  @tool
-  def total_fares(fares: list[float]) -> float:
-      return round(sum(fares), 2)
+AFTER — evolving agent (writes + tests + reuses its own skills)
+  Task 1: total of all JFK-CDG fares                   -> exact | built + unit-tested 'total_fares' (library now 1)
+  ...
+  Task 4: ...                                          -> exact | REUSED 'total_fares' (0 model tokens)
+  solved exactly: 4/4  |  model tokens spent: ...  |  skills built: 3  |  reuses: 1
 
-  Task 1-3: built tools total_fares / count_over_400 / cheapest_two_total
-  Task 4:   reused total_fares
-  agent's tools now: ['total_fares', 'count_over_400', 'cheapest_two_total']
-  solved exactly: 4/4  |  model tokens: ~129,000  |  tools built: 3  |  reused: 1
+  Deterministic check — each built skill returns the EXACT reference value:
+    [+] total_fares        -> ...  (expected ...)
 ```
 
-> **Read the tokens honestly.** *Building* tools with meta-tooling is **expensive up front** (the agent writes a file, loads it, sometimes debugs it) so the self-improving total is *much larger* than the static one for a single pass. The headline is **not** "fewer tokens." It's **"build once, then run it exactly and free forever":** the static agent re-pays its full reasoning cost on every repeat *and keeps missing the hard sums*, while the self-improving agent already banked the tool and just calls it. The win is **reuse + correctness**, not a cheaper first run.
+> **Read the tokens honestly.** Authoring and testing a skill costs tokens once. The win is **reuse + correctness**: the static agent re-pays its full reasoning cost on every repeat *and keeps missing the hard sums*, while the self-improving agent runs the skill it already banked for zero model tokens.
 
 ---
 
-## How does it work? (Strands native meta-tooling)
+## How does it work? (write, test in a sandbox, reuse)
 
-![Self-improving agent loop: when a repeated task arrives the agent reuses a tool it already wrote; when the capability is missing it uses editor to write a tools/<name>.py file, load_tool to hot-load it into its own toolkit, and shell to debug, then calls the tool for an exact deterministic result](images/04-write-test-reuse-skill-loop.png)
-
-The evolving agent is given three native tools and a builder prompt:
-
-- **`editor`**: write the tool's `.py` file.
-- **`load_tool`**: hot-load that file into the agent so it becomes one of its own tools.
-- **`shell`**: run/debug if a load fails.
+1. **Write:** the agent returns a `Skill` (`name`, `description`, `code`) with native `structured_output_model=`. The code reads `fares` and assigns `result`.
+2. **Test:** `test_skill` runs the code on a tiny known case in [AgentCore Code Interpreter](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) and banks it only if the answer matches.
+3. **Reuse:** a later task with the same capability runs the banked skill in the sandbox. No model call, zero tokens.
 
 ```python
-from strands import Agent
-from strands_tools import editor, load_tool, shell
+from bedrock_agentcore.tools import CodeInterpreter
 
-agent = Agent(tools=[editor, load_tool, shell], system_prompt=BUILDER_PROMPT)
-# The agent writes ./tools/total_fares.py with an @tool function, loads it, then calls it.
-agent("Add a tool named total_fares that sums a list of fares, then use it on [229.92, 360.67, 395.14].")
-print(agent.tool_names)   # -> [..., 'total_fares']  — the agent extended its own toolkit
+SANDBOX = CodeInterpreter("us-west-2")
+skill_code = "result = round(sum(fares), 2)"   # what the agent wrote
+program = "fares = [229.92, 360.67, 395.14]\nresult = None\n" + skill_code + "\nprint(result)"
+response = SANDBOX.execute_code(program, clear_context=True)
+for event in response["stream"]:
+    print(event["result"]["structuredContent"]["stdout"])   # the skill's exact answer
 ```
 
-For each task: if the agent already has a tool for that capability, it just **calls it** (a plain tool call, no re-authoring); otherwise it writes + loads a new one. The tool it built for task 1 is reused on task 4.
+The skill built for task 1 is reused on task 4. Agent-written code never runs in your Python process or on your laptop's shell.
 
 ---
 
@@ -76,12 +71,12 @@ For each task: if the agent already has a tool for that capability, it just **ca
 
 | Choice | Why it's built this way |
 |---|---|
-| **Native meta-tooling** (`editor` / `load_tool` / `shell`) | The agent authors and hot-loads its own tools, Strands' documented "self-building agent" pattern. No homemade skill dict, no host-side registration: the agent does the building. |
+| **Skills run in AgentCore Code Interpreter** | Model-written code is untrusted. A managed, isolated sandbox runs it, so the demo needs no host shell, no in-process `exec`, and no tool-consent bypass. Each run uses `clear_context=True`, so skills can't leak state into each other. |
+| The skill creator uses **`structured_output_model=`** (`Skill`) | The model returns a validated `{name, description, code}` object, no JSON fence stripping. |
 | The static agent uses **`structured_output_model=`** (`NumberAnswer`) | Correctness is a numeric compare against Python ground truth, not a regex scrape of free text. |
-| Tokens come from **`result.metrics.accumulated_usage`** | The real Strands metrics, which is why we can be honest that building is expensive. |
-| `BYPASS_TOOL_CONSENT=true` is set knowingly | `editor`/`shell`/`load_tool` write files and run code; in a notebook they'd otherwise block on a confirmation prompt. For untrusted code in production, run them in Strands' `Sandbox` / `PosixShellSandbox`. |
+| Tokens come from **`result.metrics.accumulated_usage`** | The real Strands metrics, so the token contrast is measured, not estimated. |
 
-**Why Strands fits this well:** "an agent that writes its own tools" isn't a homemade trick here, it's the documented [meta-tooling](https://strandsagents.com/docs/examples/python/meta_tooling/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) capability. Strands ships `editor`, `load_tool`, and `shell` as native tools, so the agent authors a `@tool` function, hot-loads it into its own toolkit, and calls it, all inside one loop. Real token and correctness numbers come straight from `result.metrics`, which is how we can be honest that building costs more up front.
+**Why Strands fits this well:** structured output gives you a typed skill object in one call, and `result.metrics` gives you the real token cost of authoring it, which is how the demo can be honest about what building costs versus reusing.
 
 ---
 
@@ -95,16 +90,19 @@ uv pip install -r requirements.txt
 # Default: OpenAI gpt-4o-mini (just an API key to try; Strands runs any provider).
 echo "OPENAI_API_KEY=sk-..." > .env
 echo "DUFFEL_API_KEY=duffel_test_..." >> .env   # free sandbox token from app.duffel.com
+echo "AWS_REGION=us-west-2" >> .env              # AgentCore Code Interpreter region
 uv run test_self_improving_skills.py
 ```
 
-The notebook (`test_self_improving_skills.ipynb`) tells the same story step by step: the static agent re-reasoning, then the agent writing its own tool with `editor`/`load_tool` (it prints the `.py` it wrote), then the full build-and-reuse loop. The agents are visible in the cells; the agent-written tools land under `./tools/`.
+You also need AWS credentials (for example `aws configure` or `AWS_PROFILE`) whose identity can start, invoke and stop AgentCore Code Interpreter sessions (`bedrock-agentcore:StartCodeInterpreterSession`, `InvokeCodeInterpreter`, `StopCodeInterpreterSession`) on the AWS-managed `aws.codeinterpreter.v1` interpreter.
+
+The notebook (`test_self_improving_skills.ipynb`) tells the same story step by step by calling the functions in `test_self_improving_skills.py`: the static agent re-reasoning, then the agent writing and testing one skill (it prints the code), then the full build-and-reuse loop.
 
 ---
 
 ## Research background
 
-- **[Memento-Skills: Let Agents Design Agents](https://arxiv.org/abs/2603.18743)** (Zhou et al., Mar 2026): the write-test-reuse loop where an agent creates and reuses its own skills (+26.2% relative on GAIA, +116.2% on HLE). *This demo implements the mechanism with native meta-tooling.*
+- **[Memento-Skills: Let Agents Design Agents](https://arxiv.org/abs/2603.18743)** (Zhou et al., Mar 2026): the write-test-reuse loop where an agent creates and reuses its own skills (+26.2% relative on GAIA, +116.2% on HLE). *This demo implements the mechanism with structured output and a sandboxed unit test.*
 - **[SAGE: Multi-Agent Self-Evolution for LLM Reasoning](https://arxiv.org/abs/2603.15255)** (Peng et al., Mar 2026): agents improve at inference time through feedback loops, no fine-tuning.
 
 > The percentages are the papers' own benchmark results, **not** numbers this demo reproduces. What this demo produces is the real, measured token + correctness contrast on your chosen model, which varies per run.
@@ -115,8 +113,8 @@ The notebook (`test_self_improving_skills.ipynb`) tells the same story step by s
 
 | In this demo | In production (AgentCore) |
 |---|---|
-| Agent writes tools to `./tools/` and `load_tool`s them | the tools an agent earns persist in a **tool/skill registry**, versioned across sessions |
-| `editor`/`shell` run on the host (gated by `BYPASS_TOOL_CONSENT`) | generated code runs in an **isolated runtime** (microVM per session); Strands ships `Sandbox` / `PosixShellSandbox` |
+| Skills live in an in-memory `SKILL_LIBRARY` | the skills an agent earns persist in a **tool/skill registry**, versioned across sessions |
+| Each skill runs in an AgentCore Code Interpreter session | same sandbox, with a custom interpreter (VPC networking, session timeouts) when you need it |
 | Token meter on `accumulated_usage` | **observability**: token and tool-call metrics exported to CloudWatch |
 
 The thesis holds at every scale: **deterministic work belongs in a tool the agent writes once and reuses, not re-derived and re-paid for on every call.**
@@ -126,19 +124,19 @@ The thesis holds at every scale: **deterministic work belongs in a tool the agen
 ## Frequently asked questions
 
 **Is this a multi-agent system?**
-No, it's a single agent improving its own toolkit. It does not use `GraphBuilder`/`Swarm`. The "self-improvement" is the agent writing and hot-loading its own tools via meta-tooling.
+No, it's a single agent improving its own toolkit. It does not use `GraphBuilder`/`Swarm`. The "self-improvement" is the agent writing, testing and reusing its own skills.
 
 **Does the self-improving agent use fewer tokens?**
-Not on a single pass, *more*, because authoring a tool with `editor`/`load_tool`/`shell` is token-heavy. The win is on repetition and correctness: once a tool exists, every later call is a plain, exact tool call, while the static agent re-pays its full reasoning cost each time and keeps missing the hard sums.
+Authoring a skill costs tokens once. After that, every run of the skill (including the task-4 reuse) costs zero model tokens, while the static agent re-pays its full reasoning cost each time and keeps missing the hard sums.
 
 **Why does the static agent get answers wrong?**
 Summing six real fares with decimals is a genuine weakness for a small model; it approximates and can't tell it's wrong. That's deterministic work that belongs in code. The self-improving agent writes that code once and is then exact.
 
 **Is it safe to run agent-written code?**
-The agent writes and runs code, so this is gated by `BYPASS_TOOL_CONSENT` and best isolated. For untrusted code in production, run the tools inside Strands' `Sandbox` / `PosixShellSandbox` rather than on the host.
+The demo treats agent-written code as untrusted and never runs it on your machine. Every unit test and run goes to an isolated [AgentCore Code Interpreter](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) session. Avoid restricted-builtins `exec` or a host shell for model-written code: neither is a sandbox.
 
 **Does this only work with Strands or OpenAI?**
-No. Self-authored tools are a general agent concept. This demo uses Strands' native meta-tooling and defaults to OpenAI `gpt-4o-mini`; switch to Amazon Bedrock by editing the model block at the top.
+No. Self-authored skills are a general agent concept. This demo defaults to OpenAI `gpt-4o-mini`; switch to Amazon Bedrock by editing the model block at the top. The sandbox is AgentCore Code Interpreter in either case.
 
 ---
 
@@ -147,8 +145,8 @@ No. Self-authored tools are a general agent concept. This demo uses Strands' nat
 ```
 04-self-improving-skills/
 ├── travel_tools.py                   # Real Duffel fare lookup the tasks compute over
-├── test_self_improving_skills.py     # Full demo as a script: static vs self-improving (meta-tooling)
-├── test_self_improving_skills.ipynb  # Same story, step by step (the agent writes its own tools in the cells)
+├── test_self_improving_skills.py     # Full demo as a script: static vs self-improving (skills run in Code Interpreter)
+├── test_self_improving_skills.ipynb  # Same story, step by step (calls the functions in the .py)
 ├── requirements.txt
 ├── .env.example
 └── README.md
@@ -160,16 +158,16 @@ No. Self-authored tools are a general agent concept. This demo uses Strands' nat
 
 | Resource | What to do |
 |---|---|
-| **AWS resources** | **None created.** The demo calls model inference (OpenAI or Bedrock) and the Duffel sandbox; no S3, DynamoDB, or AgentCore resources. |
-| **Local files** | The agent writes tool files under `./tools/` during the run; the demo removes that folder when it finishes. Delete it anytime if any remain (`rm -rf tools`). |
+| **AWS resources** | **No persistent resources.** The demo starts one AgentCore Code Interpreter session on the AWS-managed interpreter and stops it when Python exits (the notebook stops it in its last code cell). Sessions also end on their own after 15 minutes. |
+| **Local files** | None written by the demo. |
 | **Local virtualenv** | `rm -rf .venv` to reclaim disk. |
-| **API cost** | A few cents to a bit more of OpenAI tokens per run (meta-tooling is token-heavy); the Duffel sandbox is free. Nothing keeps running after the script exits. |
+| **API cost** | A few cents of OpenAI tokens per run, plus AgentCore Code Interpreter usage for the short session (see [AgentCore pricing](https://aws.amazon.com/bedrock/agentcore/pricing/)). The Duffel sandbox is free. |
 
 ---
 
 ## References
 
-- [Strands Agents: Meta-tooling example](https://strandsagents.com/docs/examples/python/meta_tooling/) · [Custom tools](https://strandsagents.com/docs/user-guide/concepts/tools/custom-tools/)
+- [Amazon Bedrock AgentCore Code Interpreter](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) · [Strands Agents structured output](https://strandsagents.com/docs/user-guide/sdk/agents/structured-output/)
 - [Memento-Skills: Let Agents Design Agents](https://arxiv.org/abs/2603.18743), Zhou et al., Mar 2026
 - [SAGE: Multi-Agent Self-Evolution for LLM Reasoning](https://arxiv.org/abs/2603.15255), Peng et al., Mar 2026
 - [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) · [Duffel API](https://duffel.com)

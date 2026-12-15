@@ -1,5 +1,5 @@
-strands-agents>=1.43.0
-strands-agents[openai]>=1.43.0
-python-dotenv>=1.0.0
-nest-asyncio>=1.6.0
-requests>=2.32.0
+strands-agents[openai]==1.69.0
+bedrock-agentcore==1.30.0
+python-dotenv==1.2.4
+nest-asyncio==1.6.0
+requests==2.34.2
