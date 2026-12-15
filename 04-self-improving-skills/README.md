@@ -162,7 +162,7 @@ No. Self-authored skills are a general agent concept. This demo defaults to Open
 
 | Resource | What to do |
 |---|---|
-| **AWS resources** | **No persistent resources.** The demo starts one AgentCore Code Interpreter session on the AWS-managed interpreter and stops it when Python exits (the notebook stops it in its last code cell). Sessions also end on their own after 15 minutes. |
+| **AWS resources** | **No persistent resources.** The demo starts one AgentCore Code Interpreter session on the AWS-managed interpreter and stops it when Python exits (the notebook stops it in its last code cell). Sessions also end on their own after the 1-hour timeout set in `start_sandbox()`. |
 | **Local files** | None written by the demo. |
 | **Local virtualenv** | `rm -rf .venv` to reclaim disk. |
 | **API cost** | A few cents of OpenAI tokens per run, plus AgentCore Code Interpreter usage for the short session (see [AgentCore pricing](https://aws.amazon.com/bedrock/agentcore/pricing/)). The Duffel sandbox is free. |
