@@ -19,8 +19,9 @@ Structure vs. values
 ---------------------
 The schema's STRUCTURE (which fields exist, their types, what's required) lives in code, in
 FLIGHT_SCHEMA_FIELDS — it rarely changes. The editable VALUES (which cabin classes are allowed,
-the valid price range, the fare tolerance) live in a "rules" dict, DEFAULT_RULES. In production
-these rules come from DynamoDB so you can change them WITHOUT redeploying the container;
+the valid price range, the fare tolerance) live in a "rules" dict, DEFAULT_RULES. This local demo
+hard-codes them; a real deployment could load them from a config store (e.g. DynamoDB) and
+change them without redeploying;
 `build_schema(rules)` merges rules into the structure to produce the effective schema.
 """
 
@@ -30,7 +31,7 @@ from strands.hooks import BeforeToolCallEvent, HookProvider, HookRegistry
 
 
 # Structure: fields, types, required-ness. The "options" / number bounds are filled in from
-# the rules (DEFAULT_RULES below, or DynamoDB in production) by build_schema().
+# the rules (DEFAULT_RULES below) by build_schema().
 FLIGHT_SCHEMA_FIELDS = {
     "passenger_name": {"type": "text", "required": True},
     "email": {"type": "text", "required": True},
@@ -41,7 +42,7 @@ FLIGHT_SCHEMA_FIELDS = {
     "confirmation_number": {"type": "text", "required": False},
 }
 
-# Editable values. In production, load these from a config store instead of hard-coding them.
+# Editable values. A real deployment would load these from a config store instead of hard-coding them.
 # and can be changed without touching code or redeploying the container.
 DEFAULT_RULES = {
     "cabin_classes": ["economy", "premium_economy", "business", "first"],
@@ -57,8 +58,8 @@ def build_schema(rules: dict) -> dict:
     """Merge editable `rules` (allowed values, price range) into the field structure.
 
     Returns a concrete schema dict that validate_entry can check against. This is the seam
-    that lets the same structure be governed by code-defined rules (local) or DynamoDB-defined
-    rules (production), interchangeably.
+    that lets the same structure be governed by code-defined rules or externally loaded rules,
+    interchangeably.
     """
     schema = {}
     for field, spec in FLIGHT_SCHEMA_FIELDS.items():
@@ -74,8 +75,7 @@ def build_schema(rules: dict) -> dict:
     return schema
 
 
-# The default code-defined schema (structure + DEFAULT_RULES). The local demo uses this;
-# production overrides the rules from DynamoDB.
+# The default code-defined schema (structure + DEFAULT_RULES), used by this local demo.
 FLIGHT_SCHEMA = build_schema(DEFAULT_RULES)
 
 
@@ -155,7 +155,7 @@ class MemoryGuardrailHook(HookProvider):
     memory-write tool, including tools you didn't write.
 
     `schema` may be a concrete dict OR a zero-arg callable that returns one. The callable form
-    lets production fetch fresh, DynamoDB-backed rules on each validation (with its own caching)
+    lets an app fetch fresh, externally stored rules on each validation (with its own caching)
     so guardrails change without redeploying the container. `fares` is an optional dict of
     route -> real fare for the ground-truth layer (and `tolerance` its allowed deviation).
     """
