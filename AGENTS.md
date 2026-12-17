@@ -10,10 +10,10 @@ Five runnable Strands Agents demos (00-04) showing how a deterministic harness (
 
 ## Commands
 `cd <demo> && uv venv && source .venv/bin/activate && uv pip install -r requirements.txt && uv run <script>.py`
-Keys in `.env`: `OPENAI_API_KEY`, `DUFFEL_API_KEY` (demos 01-04), `AWS_REGION` (demo 04, default `us-west-2`).
+Keys in `.env`: `OPENAI_API_KEY` (only for the default OpenAI model), `DUFFEL_API_KEY` (demos 00-04), `AWS_REGION` (demo 04, default `us-west-2`).
 
 ## Conventions
 - Demo 04: agent-written code must run only in the AgentCore Code Interpreter (`bedrock-agentcore==1.30.0`, 1-hour session set in `start_sandbox()`); never add host `shell`, `exec` or `eval` for model code.
-- Demos use `gpt-4o-mini` and are non-deterministic: README claims must not promise a given model outcome.
+- Demos default to `gpt-4o-mini`. The Bedrock switch is the model block: `global.anthropic.claude-sonnet-4-6` (00), `openai.gpt-oss-120b-1:0` (01-03). Demos are non-deterministic: README claims must not promise a given model outcome.
 - Keep READMEs in sync with scripts (commands, file names, versions, env vars). No account IDs, keys or profile names in tracked files.
-- Python 3.10+ for demos 00-03, 3.12+ for demo 04.
+- Python 3.12+ for all demos. Versions are pinned in each `requirements.txt`; notebooks install with `%pip install -r requirements.txt`.

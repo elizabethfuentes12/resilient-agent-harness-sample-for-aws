@@ -1,8 +1,8 @@
 # Why AI Agents Fail at Multi-Step Tasks, and How to Catch the Silent Failure
 
-[![Python](https://img.shields.io/badge/Python-3.10+-green.png)](https://python.org) [![Strands Agents](https://img.shields.io/badge/Strands_Agents-1.44.0-blue.png)](https://strandsagents.com?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) [![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991.png?logo=openai)](https://platform.openai.com/) [![Amazon Bedrock](https://img.shields.io/badge/Amazon_Bedrock-FF9900.png?logo=amazon-aws)](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
+[![Python](https://img.shields.io/badge/Python-3.12+-green.png)](https://python.org) [![Strands Agents](https://img.shields.io/badge/Strands_Agents-1.69.0-blue.png)](https://strandsagents.com?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) [![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991.png?logo=openai)](https://platform.openai.com/) [![Amazon Bedrock](https://img.shields.io/badge/Amazon_Bedrock-FF9900.png?logo=amazon-aws)](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 
-> **Last updated:** 2026-06-23 · Defaults to **OpenAI `gpt-4o-mini`** (just an `OPENAI_API_KEY` to try; that's a cloud API call, not a local model). Strands is model-agnostic, so switch to **Amazon Bedrock**, Anthropic, or a local Ollama model by editing the model block at the top.
+> **Last updated:** 2026-12-17 · Defaults to **OpenAI `gpt-4o-mini`** (just an `OPENAI_API_KEY` to try; that's a cloud API call, not a local model). Strands is model-agnostic, so switch to **Amazon Bedrock**, Anthropic, or a local Ollama model by editing the model block at the top.
 
 ## The short version (no jargon)
 

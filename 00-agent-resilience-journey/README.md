@@ -1,8 +1,8 @@
 # How to Test AI Agents for Production Failures Before Your Users Do
 
-[![Python](https://img.shields.io/badge/Python-3.10+-green.png)](https://python.org) [![Strands Agents](https://img.shields.io/badge/Strands_Agents-1.44.0-blue.png)](https://strandsagents.com?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) [![Strands Evals](https://img.shields.io/badge/Strands_Evals-1.0-blue.png)](https://github.com/strands-agents/evals) [![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991.png?logo=openai)](https://platform.openai.com/) [![Amazon Bedrock](https://img.shields.io/badge/Amazon_Bedrock-FF9900.png?logo=amazon-aws)](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
+[![Python](https://img.shields.io/badge/Python-3.12+-green.png)](https://python.org) [![Strands Agents](https://img.shields.io/badge/Strands_Agents-1.69.0-blue.png)](https://strandsagents.com?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) [![Strands Evals](https://img.shields.io/badge/Strands_Evals-1.13.2-blue.png)](https://github.com/strands-agents/evals) [![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991.png?logo=openai)](https://platform.openai.com/) [![Amazon Bedrock](https://img.shields.io/badge/Amazon_Bedrock-FF9900.png?logo=amazon-aws)](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 
-> **Last updated:** 2026-06-23 · Runs on **OpenAI `gpt-4o-mini`** (an `OPENAI_API_KEY` + a free Duffel sandbox key); switch to **Amazon Bedrock** by editing the model line in the setup cell.
+> **Last updated:** 2026-12-17 · Runs on **OpenAI `gpt-4o-mini`** (an `OPENAI_API_KEY` + a free Duffel sandbox key); switch to **Amazon Bedrock** by editing the model line in the setup cell.
 
 ## The short version (no jargon)
 
@@ -70,7 +70,7 @@ uv pip install -r requirements.txt
 cp .env.example .env   # then fill in OPENAI_API_KEY and DUFFEL_API_KEY
 ```
 
-Open `agent_resilience_journey.ipynb` and run top to bottom. The first cell `%pip install`s current versions so chaos testing (new in Strands Evals 1.0) imports cleanly even on an older environment. The agent writes to `bookings.db` in this folder; open it with any SQLite browser to see the bookings yourself.
+Open `agent_resilience_journey.ipynb` and run top to bottom. The first cell installs the pinned versions from `requirements.txt` (chaos testing needs Strands Evals 1.0 or later). The agent writes to `bookings.db` in this folder; open it with any SQLite browser to see the bookings yourself.
 
 > A free Duffel **sandbox** token is at [app.duffel.com](https://app.duffel.com): **More → Developers → Access tokens** (test mode). Open-Meteo needs no key.
 >

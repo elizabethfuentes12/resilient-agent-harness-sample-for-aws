@@ -1,8 +1,8 @@
 # Resilient AI Agents: A Harness That Catches What the Model Can't
 
-[![License](https://img.shields.io/badge/License-MIT--0-blue.svg?style=for-the-badge)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.10+-green.svg?style=for-the-badge&logo=python)](https://python.org) [![Strands](https://img.shields.io/badge/Strands_Agents-1.44.0-blue.svg?style=for-the-badge)](https://strandsagents.com/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) [![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991.svg?style=for-the-badge&logo=openai)](https://platform.openai.com/) [![Amazon Bedrock](https://img.shields.io/badge/Amazon_Bedrock-FF9900.svg?style=for-the-badge)](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
+[![License](https://img.shields.io/badge/License-MIT--0-blue.svg?style=for-the-badge)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.12+-green.svg?style=for-the-badge&logo=python)](https://python.org) [![Strands](https://img.shields.io/badge/Strands_Agents-1.69.0-blue.svg?style=for-the-badge)](https://strandsagents.com/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) [![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991.svg?style=for-the-badge&logo=openai)](https://platform.openai.com/) [![Amazon Bedrock](https://img.shields.io/badge/Amazon_Bedrock-FF9900.svg?style=for-the-badge)](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 
-> **Last updated:** 2026-06-23
+> **Last updated:** 2026-12-17
 
 **Your AI assistant builds an agent. It's flawless in the demo. Then it ships, and it hallucinates facts into its own memory, gets poisoned by a web page, silently drops a step in a multi-step task, or re-reasons the same answer a thousand times.** This repo is five runnable demos that reproduce each failure *and* fix it with the same idea: a good **agent loop**, the model wrapped in deterministic primitives (hooks, multi-agent graphs, self-written tools) that catch what the model alone can't. No fine-tuning. Built with [Strands Agents](https://strandsagents.com/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el).
 
@@ -56,11 +56,11 @@ Each demo implements a specific, peer-reviewed result. These papers were verifie
 
 ## Prerequisites
 
-- Python 3.10+
+- Python 3.12+
 - [uv](https://docs.astral.sh/uv/) package manager
 - An `OPENAI_API_KEY` (default), **or** AWS credentials with Amazon Bedrock access
 - A free [Duffel](https://app.duffel.com) sandbox token (`DUFFEL_API_KEY`) for the travel demos
-- Demo 04 also needs AWS credentials for Amazon Bedrock AgentCore Code Interpreter, and Python 3.12+ (see its README)
+- Demo 04 also needs AWS credentials for Amazon Bedrock AgentCore Code Interpreter (see its README)
 
 **Model Configuration:**
 Each demo declares its model **inline at the top of the script**. Strands is model-agnostic, so
