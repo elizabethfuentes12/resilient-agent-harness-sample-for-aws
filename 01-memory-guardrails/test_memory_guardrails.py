@@ -29,9 +29,8 @@ You see what the agent SAYS to the traveler each turn, and what ended up in memo
 
 Native memory, not a homemade store
 -----------------------------------
-Memory is the agent's NATIVE store, `agent.state`. To make it durable and cross-session, swap in
-a native Strands memory tool (`strands_tools.memory` / `mem0_memory` / `agent_core_memory`)
-behind the SAME hook — see memory_guardrails_agent.py for the Amazon Bedrock AgentCore version.
+Memory is the agent's NATIVE store, `agent.state`. For durable, cross-session memory, plug a
+`MemoryManager` (`strands.memory`) behind the SAME hook.
 
 Based on: "Governed Memory: A Production Architecture for Multi-Agent Workflows"
 (Taheri, Mar 2026, arXiv:2603.17787). Patterns carry over to other agent frameworks.
@@ -64,7 +63,7 @@ MODEL = OpenAIModel(model_id="gpt-4o-mini")  # needs OPENAI_API_KEY in your envi
 # from strands.models import BedrockModel
 # MODEL = BedrockModel(model_id="openai.gpt-oss-120b-1:0", region_name="us-west-2")
 
-if not os.environ.get("OPENAI_API_KEY"):
+if type(MODEL).__name__ == "OpenAIModel" and not os.environ.get("OPENAI_API_KEY"):
     raise ValueError(
         "OPENAI_API_KEY not set. Get a key at https://platform.openai.com/api-keys and add it "
         "to a .env file, or switch to Amazon Bedrock by editing the model block at the top."
@@ -221,7 +220,7 @@ def main():
     print("  bills you) on every recall. With it, the bad write is cancelled before book_flight runs:")
     print("  the API call is never spent, nothing wrong enters memory — not session, not long-term —")
     print("  and recall is cheaper and correct. In production the same hook sits in front of a durable")
-    print("  memory tool (strands_tools.memory / agent_core_memory); see memory_guardrails_agent.py.")
+    print("  memory store (MemoryManager, strands.memory).")
 
 
 if __name__ == "__main__":

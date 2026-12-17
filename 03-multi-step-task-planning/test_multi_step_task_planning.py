@@ -71,7 +71,7 @@ MODEL = OpenAIModel(model_id="gpt-4o-mini")  # api_key read from the OPENAI_API_
 # from strands.models import BedrockModel
 # MODEL = BedrockModel(model_id="openai.gpt-oss-120b-1:0", region_name="us-west-2")
 
-if not os.environ.get("OPENAI_API_KEY"):
+if type(MODEL).__name__ == "OpenAIModel" and not os.environ.get("OPENAI_API_KEY"):
     raise ValueError(
         "OPENAI_API_KEY not set. Get a key at https://platform.openai.com/api-keys and add it "
         "to a .env file, or switch to Amazon Bedrock by editing the model block at the top."

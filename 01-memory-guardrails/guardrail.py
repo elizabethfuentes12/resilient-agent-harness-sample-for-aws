@@ -3,10 +3,7 @@ The memory guardrail — schema, validator, ground-truth cross-check, and native
 Model-agnostic.
 
 This module has NO model imports (no OpenAI, no Bedrock) and NO boto3. It is the single
-source of truth for the guardrail logic, imported by both the local demo
-(test_memory_guardrails.py) and the production AgentCore Runtime entrypoint
-(memory_guardrails_agent.py). Keeping it model-free is what lets the container install
-Bedrock-only dependencies without pulling in `openai`.
+source of truth for the guardrail logic, imported by the local demo (test_memory_guardrails.py).
 
 Two layers of defense (this is the point of the demo)
 -----------------------------------------------------
@@ -44,7 +41,7 @@ FLIGHT_SCHEMA_FIELDS = {
     "confirmation_number": {"type": "text", "required": False},
 }
 
-# Editable values. In production these are loaded from DynamoDB (see memory_guardrails_agent.py)
+# Editable values. In production, load these from a config store instead of hard-coding them.
 # and can be changed without touching code or redeploying the container.
 DEFAULT_RULES = {
     "cabin_classes": ["economy", "premium_economy", "business", "first"],
