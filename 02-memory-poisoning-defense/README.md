@@ -2,7 +2,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.10+-green.png)](https://python.org) [![Strands Agents](https://img.shields.io/badge/Strands_Agents-1.43.0-blue.png)](https://strandsagents.com?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) [![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991.png?logo=openai)](https://platform.openai.com/) [![Amazon Bedrock](https://img.shields.io/badge/Amazon_Bedrock-FF9900.png?logo=amazon-aws)](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 
-> **Last updated:** 2026-06-23 · Defaults to **OpenAI `gpt-4o-mini`** (just an `OPENAI_API_KEY` to try; that's a cloud API call, not a local model). Strands is model-agnostic, so switch to **Amazon Bedrock**, Anthropic, or a local Ollama model by editing the model block at the top.
+> **Last updated:** 2026-06-23 · Defaults to **OpenAI `gpt-6-luna`** (just an `OPENAI_API_KEY` to try; that's a cloud API call, not a local model). Strands is model-agnostic, so switch to **Amazon Bedrock**, Anthropic, or a local Ollama model by editing the model block at the top.
 
 ## The short version (no jargon)
 
@@ -122,7 +122,7 @@ cd 02-memory-poisoning-defense
 uv venv && source .venv/bin/activate
 uv pip install -r requirements.txt
 
-# Default: OpenAI gpt-4o-mini (just an API key to try; Strands runs any provider).
+# Default: OpenAI gpt-6-luna (just an API key to try; Strands runs any provider).
 echo "OPENAI_API_KEY=sk-..." > .env
 echo "DUFFEL_API_KEY=duffel_test_..." >> .env   # free sandbox token from app.duffel.com
 uv run test_memory_poisoning_defense.py
@@ -177,7 +177,7 @@ A system-prompt instruction is a request the model can ignore, especially under 
 Any agent that browses the web, reads documents, or ingests email and stores what it learns has the exposure the paper describes: untrusted content can enter memory and be re-read later as trusted state. The Zombie Agents paper demonstrates this on representative agent setups; the risk applies to any agent that persists what it learns.
 
 **Does this only work with Strands or OpenAI?**
-No. The pattern (store memory in a typed state, persist it across sessions, and gate dangerous tool calls deterministically) is a general agent concept. This demo uses Strands and defaults to OpenAI `gpt-4o-mini` for a zero-AWS-setup local run, but switches to Amazon Bedrock by editing the model block at the top of the script.
+No. The pattern (store memory in a typed state, persist it across sessions, and gate dangerous tool calls deterministically) is a general agent concept. This demo uses Strands and defaults to OpenAI `gpt-6-luna` for a zero-AWS-setup local run, but switches to Amazon Bedrock by editing the model block at the top of the script.
 
 ---
 

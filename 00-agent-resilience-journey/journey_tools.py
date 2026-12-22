@@ -374,7 +374,7 @@ class FailoverWeather(HookProvider):
 # This is the SCOPED version. A first, broader draft ("if a tool fails, tell the traveler the
 # request could not be completed") fixed the search-down case but introduced a regression the
 # Validate step caught: when the auxiliary get_weather tool failed, the agent became over-cautious
-# and stopped booking too (0/4 bookings vs 3/4 without the instruction). Scoping it — weather is
+# and stopped booking too (0/4 bookings vs 3/4 without the instruction; measured on the earlier default model). Scoping it — weather is
 # advisory, don't abandon the booking if only weather fails — removes the regression (weather-fail
 # books 4/4, search-fail books 0/3, both verified). Lesson: a fix can introduce a regression
 # elsewhere, which is exactly why you re-run the whole chaos suite to validate.
