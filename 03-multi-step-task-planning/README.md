@@ -25,7 +25,7 @@ It books a round-the-world trip of three flights (JFK→CDG, CDG→HND, HND→JF
 | **BEFORE** | One agent books all three flights and trusts each `"confirmed"`. | It reports the trip booked, but only **2/3** flights actually saved. The Tokyo flight is silently missing. |
 | **AFTER** | A native Strands **Graph**: an *executor* books one flight, a *verifier* reads the backend (PASS/FAIL), and a conditional edge retries on FAIL. | The verifier catches the silent failure and the graph re-books it. **3/3** flights actually saved. |
 
-### What you'll see (real output from an OpenAI `gpt-4o-mini` run)
+### What you'll see (real output from an earlier OpenAI run)
 
 ```
 BEFORE — one agent, trusts every "confirmed"
