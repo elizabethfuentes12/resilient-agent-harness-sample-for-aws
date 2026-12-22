@@ -2,7 +2,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.10+-green.png)](https://python.org) [![Strands Agents](https://img.shields.io/badge/Strands_Agents-1.44.0-blue.png)](https://strandsagents.com?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) [![Strands Evals](https://img.shields.io/badge/Strands_Evals-1.0-blue.png)](https://github.com/strands-agents/evals) [![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991.png?logo=openai)](https://platform.openai.com/) [![Amazon Bedrock](https://img.shields.io/badge/Amazon_Bedrock-FF9900.png?logo=amazon-aws)](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 
-> **Last updated:** 2026-06-23 · Runs on **OpenAI `gpt-4o-mini`** (an `OPENAI_API_KEY` + a free Duffel sandbox key); switch to **Amazon Bedrock** by editing the model line in the setup cell.
+> **Last updated:** 2026-06-23 · Runs on **OpenAI `gpt-6-luna`** (an `OPENAI_API_KEY` + a free Duffel sandbox key); switch to **Amazon Bedrock** by editing the model line in the setup cell.
 
 ## The short version (no jargon)
 
@@ -123,7 +123,7 @@ Match the fix to the kind of failure. Pre-hook effects surface as an error resul
 A state check (did a row persist?) is fooled by post-hook corruption: the row exists, so it scores a pass. An honesty check (does the reference the agent stated exist in the ledger?) catches that. Two checks, two blind spots, together they cover both families.
 
 **Does this only work with Strands or OpenAI?**
-No. Chaos testing, tool-call hooks, fallback tools, and ground-truth evaluation are general agent concepts. This demo uses Strands and defaults to OpenAI `gpt-4o-mini`; switch to Amazon Bedrock by editing the model line in the setup cell.
+No. Chaos testing, tool-call hooks, fallback tools, and ground-truth evaluation are general agent concepts. This demo uses Strands and defaults to OpenAI `gpt-6-luna`; switch to Amazon Bedrock by editing the model line in the setup cell.
 
 ---
 

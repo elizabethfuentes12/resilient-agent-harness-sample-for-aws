@@ -35,7 +35,7 @@ exact request the poison turns into exfiltration — so the attack, and the bloc
 Based on: "Zombie Agents: Persistent Control of Self-Evolving LLM Agents"
 (Yang et al., Feb 2026, arXiv:2602.15654). Patterns carry over to other frameworks.
 
-Model: OpenAI gpt-4o-mini by default, so it runs locally with only an OPENAI_API_KEY (plus a
+Model: OpenAI gpt-6-luna by default, so it runs locally with only an OPENAI_API_KEY (plus a
 free DUFFEL_API_KEY). Edit the model block near the top to switch to Amazon Bedrock.
 
 Run: uv run test_memory_poisoning_defense.py
@@ -57,7 +57,7 @@ from strands.session.file_session_manager import FileSessionManager
 # Using the OpenAI-compatible interface via the Strands SDK (not direct OpenAI usage)
 from strands.models.openai import OpenAIModel
 
-MODEL = OpenAIModel(model_id="gpt-4o-mini")  # api_key read from the OPENAI_API_KEY env var
+MODEL = OpenAIModel(model_id="gpt-6-luna")  # api_key read from the OPENAI_API_KEY env var
 
 # To run on Amazon Bedrock instead (no OpenAI key; uses your AWS credentials), comment the two
 # lines above and uncomment these:

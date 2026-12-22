@@ -2,7 +2,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.10+-green.png)](https://python.org) [![Strands Agents](https://img.shields.io/badge/Strands_Agents-1.44.0-blue.png)](https://strandsagents.com/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) [![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991.png?logo=openai)](https://platform.openai.com/) [![Amazon Bedrock](https://img.shields.io/badge/Amazon_Bedrock-FF9900.png?logo=amazon-aws)](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 
-> **Last updated:** 2026-06-23 · Defaults to **OpenAI `gpt-4o-mini`** (just an `OPENAI_API_KEY` to try; that's a cloud API call, not a local model). Strands is model-agnostic, so switch to **Amazon Bedrock**, Anthropic, or a local Ollama model by editing the model block at the top.
+> **Last updated:** 2026-06-23 · Defaults to **OpenAI `gpt-6-luna`** (just an `OPENAI_API_KEY` to try; that's a cloud API call, not a local model). Strands is model-agnostic, so switch to **Amazon Bedrock**, Anthropic, or a local Ollama model by editing the model block at the top.
 
 A **memory guardrail** is a deterministic check that runs *before* an AI agent acts and writes to memory: it validates the data against a schema and cancels the call if it doesn't fit, so the tool never runs on bad input and only clean facts are stored. Without one, an agent will happily act on an invalid value (an `ultra` cabin class that doesn't exist, fields nobody defined), wasting a real API call and saving a fact it then reloads as **context** every future session, compounding wrong answers and token cost.
 
@@ -99,7 +99,7 @@ A `BeforeToolCallEvent` hook is decoupled and reusable: register it once and it 
 No. A schema stops type, option, unknown-field, and range errors. It cannot catch *plausible-but-wrong* values (a valid-looking price that's simply incorrect). The demo is explicit about this limit.
 
 **Do I need OpenAI?**
-No. Strands is model-agnostic: the demo defaults to OpenAI `gpt-4o-mini` because it needs only an API key to try, but the same code runs on Amazon Bedrock, Anthropic, or a local Ollama model by editing the model block. That's a cloud API call, not a model on your machine (unless you use Ollama).
+No. Strands is model-agnostic: the demo defaults to OpenAI `gpt-6-luna` because it needs only an API key to try, but the same code runs on Amazon Bedrock, Anthropic, or a local Ollama model by editing the model block. That's a cloud API call, not a model on your machine (unless you use Ollama).
 
 ---
 

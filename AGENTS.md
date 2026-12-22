@@ -14,6 +14,6 @@ Keys in `.env`: `OPENAI_API_KEY`, `DUFFEL_API_KEY` (demos 01-04), `AWS_REGION` (
 
 ## Conventions
 - Demo 04: agent-written code must run only in the AgentCore Code Interpreter (`bedrock-agentcore==1.30.0`, 1-hour session set in `start_sandbox()`); never add host `shell`, `exec` or `eval` for model code.
-- Demos use `gpt-4o-mini` and are non-deterministic: README claims must not promise a given model outcome.
+- Demos use `gpt-6-luna` and are non-deterministic: README claims must not promise a given model outcome.
 - Keep READMEs in sync with scripts (commands, file names, versions, env vars). No account IDs, keys or profile names in tracked files.
 - Python 3.10+ for demos 00-03, 3.12+ for demo 04.

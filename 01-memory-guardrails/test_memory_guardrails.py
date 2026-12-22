@@ -58,7 +58,7 @@ import travel_tools as T
 # Using the OpenAI-compatible interface via the Strands SDK (not direct OpenAI usage).
 from strands.models.openai import OpenAIModel
 
-MODEL = OpenAIModel(model_id="gpt-4o-mini")  # needs OPENAI_API_KEY in your environment / .env
+MODEL = OpenAIModel(model_id="gpt-6-luna")  # needs OPENAI_API_KEY in your environment / .env
 
 # --- Amazon Bedrock (no OpenAI key needed; uses your AWS credentials) ---
 # from strands.models import BedrockModel

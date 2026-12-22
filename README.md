@@ -6,7 +6,7 @@
 
 **Your AI assistant builds an agent. It's flawless in the demo. Then it ships, and it hallucinates facts into its own memory, gets poisoned by a web page, silently drops a step in a multi-step task, or re-reasons the same answer a thousand times.** This repo is five runnable demos that reproduce each failure *and* fix it with the same idea: a good **agent loop**, the model wrapped in deterministic primitives (hooks, multi-agent graphs, self-written tools) that catch what the model alone can't. No fine-tuning. Built with [Strands Agents](https://strandsagents.com/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el).
 
-> Strands is model-agnostic: its providers are interchangeable, so the same code runs on Amazon Bedrock (the default), Anthropic, OpenAI, or a local model via Ollama. These demos default to **OpenAI `gpt-4o-mini`** because it needs only an API key to try, though that's a cloud API call, not a model on your machine. The same patterns carry over to other agent frameworks.
+> Strands is model-agnostic: its providers are interchangeable, so the same code runs on Amazon Bedrock (the default), Anthropic, OpenAI, or a local model via Ollama. These demos default to **OpenAI `gpt-6-luna`** because it needs only an API key to try, though that's a cloud API call, not a model on your machine. The same patterns carry over to other agent frameworks.
 
 ---
 
@@ -64,7 +64,7 @@ Each demo implements a specific, peer-reviewed result. These papers were verifie
 
 **Model Configuration:**
 Each demo declares its model **inline at the top of the script**. Strands is model-agnostic, so
-the providers are interchangeable: by **default** the demos use **OpenAI `gpt-4o-mini`** because
+the providers are interchangeable: by **default** the demos use **OpenAI `gpt-6-luna`** because
 it needs only an `OPENAI_API_KEY` to try (that's a cloud API call, not a model on your machine).
 To run on **Amazon Bedrock** instead (the Strands default provider, uses your AWS credentials),
 comment the OpenAI block and uncomment the `BedrockModel` block at the top of the script. See
@@ -81,7 +81,7 @@ cd resilient-agent-harness-sample-for-aws/01-memory-guardrails
 uv venv && source .venv/bin/activate
 uv pip install -r requirements.txt
 
-# Default: OpenAI gpt-4o-mini (just an API key to try):
+# Default: OpenAI gpt-6-luna (just an API key to try):
 OPENAI_API_KEY=sk-... uv run test_memory_guardrails.py
 
 # Prefer Amazon Bedrock? Edit the model block at the top of
@@ -97,7 +97,7 @@ Each demo folder is self-contained with its own `requirements.txt`, `.env.exampl
 | Technology | Purpose |
 |------------|---------|
 | [**Strands Agents**](https://strandsagents.com/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) | The agent harness: agent loop, tools, hooks, state, multi-agent orchestration |
-| [**OpenAI**](https://platform.openai.com/) | Default model `gpt-4o-mini`, so the demos need only an API key to try |
+| [**OpenAI**](https://platform.openai.com/) | Default model `gpt-6-luna`, so the demos need only an API key to try |
 | [**Amazon Bedrock**](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) | The Strands default provider; uncomment the `BedrockModel` block to use your AWS credentials |
 | [**Duffel**](https://duffel.com) | Real sandbox flight fares the travel-agent demos search and book against |
 | [**OpenTelemetry**](https://opentelemetry.io/) | Distributed tracing (disabled by default in the demos) |

@@ -43,7 +43,7 @@ agent's marginal cost is ~0.
 The notebook imports the functions from THIS file and calls them, so the script and notebook
 run the exact same code and cannot drift apart.
 
-Model: OpenAI gpt-4o-mini by default (OPENAI_API_KEY plus a free DUFFEL_API_KEY). Edit the model
+Model: OpenAI gpt-6-luna by default (OPENAI_API_KEY plus a free DUFFEL_API_KEY). Edit the model
 block near the top to switch to Amazon Bedrock.
 
 Agent-written skills never run on your machine: every skill test and execution runs in an
@@ -70,7 +70,7 @@ from strands import Agent
 # Using the OpenAI-compatible interface via the Strands SDK (not direct OpenAI usage)
 from strands.models.openai import OpenAIModel
 
-MODEL = OpenAIModel(model_id="gpt-4o-mini")  # api_key read from the OPENAI_API_KEY env var
+MODEL = OpenAIModel(model_id="gpt-6-luna")  # api_key read from the OPENAI_API_KEY env var
 
 # To run on Amazon Bedrock instead (no OpenAI key; uses your AWS credentials), comment the two
 # lines above and uncomment these:
@@ -349,7 +349,7 @@ def main():
     print(f"  {'answers that are VERIFIED':<32}{'0/'+str(static['total']):>11}{str(evolving['solved'])+'/'+str(evolving['total']):>11}")
 
     print(f"\n{'=' * 66}\nWHY THIS MATTERS\n{'=' * 66}")
-    print("  This is not a faked failure. Measured over repeated runs, gpt-4o-mini handles the SHORT")
+    print("  This is not a faked failure. Measured over repeated runs, gpt-6-luna handles the SHORT")
     print("  ops fine (counting fares over $400, summing the two cheapest) but MISSES the long sums —")
     print("  totalling six real fares with decimals is wrong run after run (often by hundreds of")
     print("  dollars), and it cannot tell, so it reports a confident, unverifiable total. The evolving")
@@ -362,7 +362,7 @@ def main():
     if proof_ok:
         print("\n  [+] Every built skill returns the exact reference value, deterministically, and ran in")
         print("      an isolated AgentCore Code Interpreter session, never on this machine.")
-    print("\n  (gpt-4o-mini is non-deterministic: token totals vary per run, and a generated skill may")
+    print("\n  (gpt-6-luna is non-deterministic: token totals vary per run, and a generated skill may")
     print("   occasionally need its one retry to pass the unit test. The loop — not luck — is the point.)")
 
 
