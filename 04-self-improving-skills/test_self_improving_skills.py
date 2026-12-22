@@ -349,7 +349,7 @@ def main():
     print(f"  {'answers that are VERIFIED':<32}{'0/'+str(static['total']):>11}{str(evolving['solved'])+'/'+str(evolving['total']):>11}")
 
     print(f"\n{'=' * 66}\nWHY THIS MATTERS\n{'=' * 66}")
-    print("  This is not a faked failure. Measured over repeated runs, gpt-6-luna handles the SHORT")
+    print("  This is not a faked failure. Measured on the earlier default model (not re-measured on gpt-6-luna), it handled the SHORT")
     print("  ops fine (counting fares over $400, summing the two cheapest) but MISSES the long sums —")
     print("  totalling six real fares with decimals is wrong run after run (often by hundreds of")
     print("  dollars), and it cannot tell, so it reports a confident, unverifiable total. The evolving")
