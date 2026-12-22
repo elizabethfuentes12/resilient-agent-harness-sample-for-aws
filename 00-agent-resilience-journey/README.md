@@ -56,7 +56,7 @@ We score against **ground truth** (the database) with two evaluators that have *
 
 The naive agent passes the baseline, drops to 0.0 on the pre-hook write failures (nothing persists), and shows a **silent false pass** on the post-hook ones (the row exists but the agent relayed a broken reference). After the three fixes, the resilient agent recovers the write failures (fallback tool), corrects the corrupted confirmations (ledger verification), and communicates honestly when nothing can recover (search down stays 0.0, correctly). The exact numbers depend on the run; the loop (diagnose, fix, re-validate) is the point.
 
-> A fix can introduce a **regression**: our first failure-awareness prompt fixed the search-down case but stopped the agent from booking when the auxiliary weather tool failed (measured 0/4 vs 3/4). Re-running the whole suite caught it; a scoped prompt ("weather is advisory") removed it. The notebook shows this honestly; it is one of the most useful things the Validate step does.
+> A fix can introduce a **regression**: our first failure-awareness prompt fixed the search-down case but stopped the agent from booking when the auxiliary weather tool failed (measured 0/4 vs 3/4 on the earlier default model, not re-measured on `gpt-6-luna`). Re-running the whole suite caught it; a scoped prompt ("weather is advisory") removed it. The notebook shows this honestly; it is one of the most useful things the Validate step does.
 
 ---
 

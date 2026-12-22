@@ -349,14 +349,14 @@ def main():
     print(f"  {'answers that are VERIFIED':<32}{'0/'+str(static['total']):>11}{str(evolving['solved'])+'/'+str(evolving['total']):>11}")
 
     print(f"\n{'=' * 66}\nWHY THIS MATTERS\n{'=' * 66}")
-    print("  This is not a faked failure. Measured on the earlier default model (not re-measured on gpt-6-luna), it handled the SHORT")
+    print("  This is not a faked failure. Measured on the earlier default model (not re-measured on gpt-6-luna), that model handled the SHORT")
     print("  ops fine (counting fares over $400, summing the two cheapest) but MISSES the long sums —")
     print("  totalling six real fares with decimals is wrong run after run (often by hundreds of")
     print("  dollars), and it cannot tell, so it reports a confident, unverifiable total. The evolving")
     print("  agent pays to author + UNIT-TEST a skill once, then every call is pure Python: zero model")
     print("  tokens, exact, and proven — including the task-4 reuse that cost nothing.")
     print("\n  Now imagine production: this fare math recurs thousands of times. The static agent re-pays")
-    print("  the reasoning tax on each occurrence AND keeps missing the hard sums; the evolving agent")
+    print("  the reasoning tax on each occurrence and may keep missing the hard sums; the evolving agent")
     print("  already banked the tools — its marginal cost is ~0 and its answers stay exact. Evolution")
     print("  here is the ARCHITECTURE amortizing deterministic work into verified, reusable tools.")
     if proof_ok:
