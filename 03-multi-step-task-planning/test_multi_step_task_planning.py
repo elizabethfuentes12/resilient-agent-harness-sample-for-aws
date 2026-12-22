@@ -44,7 +44,7 @@ other agent frameworks.
 The notebook imports the functions from THIS file and calls them, so the script and notebook
 run the exact same code and cannot drift apart. (LLM output still varies run to run.)
 
-Model: OpenAI gpt-4o-mini by default, so it runs locally with only an OPENAI_API_KEY (no AWS
+Model: OpenAI gpt-6-luna by default, so it runs locally with only an OPENAI_API_KEY (no AWS
 setup). Edit the model block near the top to switch to Amazon Bedrock.
 
 Run: uv run test_multi_step_task_planning.py
@@ -64,7 +64,7 @@ from strands import Agent
 # Using the OpenAI-compatible interface via the Strands SDK (not direct OpenAI usage)
 from strands.models.openai import OpenAIModel
 
-MODEL = OpenAIModel(model_id="gpt-4o-mini")  # api_key read from the OPENAI_API_KEY env var
+MODEL = OpenAIModel(model_id="gpt-6-luna")  # api_key read from the OPENAI_API_KEY env var
 
 # To run on Amazon Bedrock instead (no OpenAI key; uses your AWS credentials), comment the two
 # lines above and uncomment these:
@@ -259,7 +259,7 @@ def main():
     print("  that's the honest trade: you spend a little to stop shipping a confidently-broken trip.")
     print("  The metric here is CORRECTNESS (claimed vs real), not raw tokens. In production this verify")
     print("  step is a tool/gateway check or a durable state read (e.g. AgentCore), not the model's word.")
-    print("\n  (gpt-4o-mini is non-deterministic in phrasing and tool order; the silent-fail flight and the")
+    print("\n  (gpt-6-luna is non-deterministic in phrasing and tool order; the silent-fail flight and the")
     print("   verify-catches-it behavior are the reproducible results, not any single token count.)")
 
 

@@ -2,7 +2,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.10+-green.png)](https://python.org) [![Strands Agents](https://img.shields.io/badge/Strands_Agents-1.44.0-blue.png)](https://strandsagents.com?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) [![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991.png?logo=openai)](https://platform.openai.com/) [![Amazon Bedrock](https://img.shields.io/badge/Amazon_Bedrock-FF9900.png?logo=amazon-aws)](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 
-> **Last updated:** 2026-06-23 · Defaults to **OpenAI `gpt-4o-mini`** (just an `OPENAI_API_KEY` to try; that's a cloud API call, not a local model). Strands is model-agnostic, so switch to **Amazon Bedrock**, Anthropic, or a local Ollama model by editing the model block at the top.
+> **Last updated:** 2026-06-23 · Defaults to **OpenAI `gpt-6-luna`** (just an `OPENAI_API_KEY` to try; that's a cloud API call, not a local model). Strands is model-agnostic, so switch to **Amazon Bedrock**, Anthropic, or a local Ollama model by editing the model block at the top.
 
 ## The short version (no jargon)
 
@@ -102,7 +102,7 @@ cd 03-multi-step-task-planning
 uv venv && source .venv/bin/activate
 uv pip install -r requirements.txt
 
-# Default: OpenAI gpt-4o-mini (just an API key to try; Strands runs any provider).
+# Default: OpenAI gpt-6-luna (just an API key to try; Strands runs any provider).
 echo "OPENAI_API_KEY=sk-..." > .env
 echo "DUFFEL_API_KEY=duffel_test_..." >> .env   # free sandbox token from app.duffel.com
 uv run test_multi_step_task_planning.py
@@ -145,7 +145,7 @@ Coordinating two agents (an executor that does the work and a verifier that chec
 Yes, up front; that's the honest trade. You pay extra to read the backend and retry, and in return you don't ship a trip that's silently missing a flight. The metric that matters is *correctness*, not raw token count.
 
 **Does this only work with Strands or OpenAI?**
-No. Decompose-execute-verify and ground-truth checks are general agent concepts. This demo uses Strands' Graph and defaults to OpenAI `gpt-4o-mini`; switch to Amazon Bedrock by editing the model block at the top.
+No. Decompose-execute-verify and ground-truth checks are general agent concepts. This demo uses Strands' Graph and defaults to OpenAI `gpt-6-luna`; switch to Amazon Bedrock by editing the model block at the top.
 
 ---
 

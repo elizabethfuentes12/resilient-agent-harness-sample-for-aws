@@ -2,7 +2,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.12+-green.png)](https://python.org) [![Strands Agents](https://img.shields.io/badge/Strands_Agents-1.69.0-blue.png)](https://strandsagents.com?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) [![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991.png?logo=openai)](https://platform.openai.com/) [![Amazon Bedrock AgentCore](https://img.shields.io/badge/AgentCore-Code_Interpreter-FF9900.png?logo=amazon-aws)](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 
-> **Last updated:** 2026-12-15 · Defaults to **OpenAI `gpt-4o-mini`** (a cloud API call, not a local model). Strands is model-agnostic, so switch to **Amazon Bedrock**, Anthropic, or a local Ollama model by editing the model block at the top. Agent-written code runs in **Amazon Bedrock AgentCore Code Interpreter**, so you also need AWS credentials.
+> **Last updated:** 2026-12-15 · Defaults to **OpenAI `gpt-6-luna`** (a cloud API call, not a local model). Strands is model-agnostic, so switch to **Amazon Bedrock**, Anthropic, or a local Ollama model by editing the model block at the top. Agent-written code runs in **Amazon Bedrock AgentCore Code Interpreter**, so you also need AWS credentials.
 
 **A runnable demo of an AI agent that writes its own small Python skills at runtime, unit-tests them, and reuses them, so deterministic work is computed exactly by code the agent authored instead of re-reasoned (and miscounted) on every call. The agent-written code never runs on your machine: it runs in an isolated AgentCore Code Interpreter session.**
 
@@ -91,7 +91,7 @@ cd 04-self-improving-skills
 uv venv -p 3.12 && source .venv/bin/activate
 uv pip install -r requirements.txt
 
-# Default: OpenAI gpt-4o-mini (just an API key to try; Strands runs any provider).
+# Default: OpenAI gpt-6-luna (just an API key to try; Strands runs any provider).
 echo "OPENAI_API_KEY=sk-..." > .env
 echo "DUFFEL_API_KEY=duffel_test_..." >> .env   # free sandbox token from app.duffel.com
 echo "AWS_REGION=us-west-2" >> .env              # AgentCore Code Interpreter region
@@ -134,13 +134,13 @@ No, it's a single agent improving its own toolkit. It does not use `GraphBuilder
 Authoring a skill costs tokens once. After that, every run of the skill (including the task-4 reuse) costs zero model tokens, while the static agent re-pays its full reasoning cost each time and can keep missing the hard sums.
 
 **Why does the static agent get answers wrong?**
-Summing many real fares with decimals is a known weakness for a small model; when it slips, it can't tell it's wrong, and even a right answer is unverifiable. That's deterministic work that belongs in code. The self-improving agent writes that code once and, once the skill passes its test, gets the exact value from then on. The demo is non-deterministic: `gpt-4o-mini` may get some static answers right, and a generated skill may need its one retry.
+Summing many real fares with decimals is a known weakness for a small model; when it slips, it can't tell it's wrong, and even a right answer is unverifiable. That's deterministic work that belongs in code. The self-improving agent writes that code once and, once the skill passes its test, gets the exact value from then on. The demo is non-deterministic: `gpt-6-luna` may get some static answers right, and a generated skill may need its one retry.
 
 **Is it safe to run agent-written code?**
 The demo treats agent-written code as untrusted and never runs it on your machine. Every unit test and run goes to an isolated [AgentCore Code Interpreter](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) session. Avoid restricted-builtins `exec` or a host shell for model-written code: neither is a sandbox.
 
 **Does this only work with Strands or OpenAI?**
-No. Self-authored skills are a general agent concept. This demo defaults to OpenAI `gpt-4o-mini`; switch to Amazon Bedrock by editing the model block at the top. The sandbox is AgentCore Code Interpreter in either case.
+No. Self-authored skills are a general agent concept. This demo defaults to OpenAI `gpt-6-luna`; switch to Amazon Bedrock by editing the model block at the top. The sandbox is AgentCore Code Interpreter in either case.
 
 ---
 
